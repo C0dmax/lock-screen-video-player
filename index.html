@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lock Screen Video Player — Windhawk Mod for Windows 11</title>
+  <meta name="description" content="Play MP4, WebM, and MKV videos with audio, playlists, HTC Sense Flip Clock, media controls, and 3D Weather & System HUD right on your Windows 11 Lock Screen." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script async src="https://tally.so/widgets/embed.js"></script>
+  <style>
+    :root {
+      --bg-base: #07090f;
+      --glass-bg: rgba(17, 22, 36, 0.58);
+      --glass-bg-hover: rgba(24, 31, 50, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --glass-border-strong: rgba(255, 255, 255, 0.22);
+      --text-primary: #f3f6fc;
+      --text-secondary: #9aa7c0;
+      --text-muted: #687590;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.28);
+      --accent-2: #818cf8;
+      --success: #34d399;
+      --warn: #fbbf24;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient animated background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 20%, #0f1b38 0%, #07090f 65%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.45;
+      animation: drift 18s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 520px;
+      height: 520px;
+      background: #0284c7;
+      top: -120px;
+      left: -80px;
+    }
+
+    .orb-2 {
+      width: 460px;
+      height: 460px;
+      background: #4f46e5;
+      bottom: -100px;
+      right: -60px;
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 340px;
+      height: 340px;
+      background: #0d9488;
+      top: 42%;
+      left: 55%;
+      animation-delay: -12s;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(45px, -35px) scale(1.08); }
+      100% { transform: translate(-30px, 40px) scale(0.95); }
+    }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Top HUD bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      margin-bottom: 32px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #04101d;
+    }
+
+    /* Glass Card */
+    .glass-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+    }
+
+    /* Hero + Authentic HTC Sense Flip-Clock on the Left */
+    .hero {
+      padding: 40px 36px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 3.5vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      margin-bottom: 26px;
+      max-width: 52ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #050b14;
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.42);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--glass-border-strong);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    /* Authentic HTC Sense Thick-Glass Flip-Clock Card (matches LockApp widget) */
+    .htc-clock-card {
+      position: relative;
+      width: 100%;
+      max-width: 392px;
+      margin: 0 auto;
+      padding: 14px 16px 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.075);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 18px 40px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      overflow: hidden;
+    }
+
+    /* Curved top glossy sheen (matches ApplyThickGlassShell in .wh.cpp) */
+    .htc-clock-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 98px;
+      border-radius: 17px 17px 46px 46px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 55%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .htc-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .htc-date {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .htc-lang-pill {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    /* 4 Individual Flip-Digit Tiles with Side Hinges */
+    .htc-digits-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .htc-tile {
+      position: relative;
+      width: 58px;
+      height: 80px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, rgba(36, 41, 51, 0.94) 0%, rgba(20, 24, 32, 0.96) 50%, rgba(26, 30, 38, 0.94) 100%);
+      border: 1.2px solid rgba(255, 255, 255, 0.26);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 3.1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+      user-select: none;
+    }
+
+    /* Upper half glossy reflection */
+    .htc-tile::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 39px;
+      border-radius: 7px 7px 2px 2px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.02) 100%);
+      pointer-events: none;
+    }
+
+    /* Center horizontal flip crease */
+    .htc-tile::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      margin-top: -1px;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 2;
+    }
+
+    /* Left & right metallic flip hinges */
+    .htc-hinge-l,
+    .htc-hinge-r {
+      position: absolute;
+      top: 50%;
+      width: 4px;
+      height: 13px;
+      margin-top: -6.5px;
+      border-radius: 1.5px;
+      background: #525b6b;
+      border: 0.5px solid rgba(255, 255, 255, 0.5);
+      z-index: 3;
+    }
+
+    .htc-hinge-l { left: -1px; }
+    .htc-hinge-r { right: -1px; }
+
+    .htc-colon {
+      font-size: 2.7rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1;
+      padding: 0 1px 6px;
+      animation: blink 1.2s steps(2, start) infinite;
+    }
+
+    @keyframes blink {
+      to { opacity: 0.3; }
+    }
+
+    .htc-caption {
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 9px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Translucent Media Pill at the bottom */
+    .htc-media-pill {
+      position: relative;
+      z-index: 1;
+      border-radius: 10px;
+      padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .htc-media-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: rgba(248, 250, 252, 0.9);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 5px;
+    }
+
+    .htc-media-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .htc-seek-track {
+      flex: 1;
+      height: 2.5px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+    }
+
+    .htc-seek-fill {
+      width: 38%;
+      height: 100%;
+      background: rgba(56, 189, 248, 0.75);
+    }
+
+    .htc-btns-cluster {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .htc-vol-track {
+      position: relative;
+      width: 42px;
+      height: 2.5px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .htc-vol-fill {
+      width: 70%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .htc-vol-thumb {
+      position: absolute;
+      top: 50%;
+      left: 70%;
+      width: 9px;
+      height: 9px;
+      margin: -4.5px 0 0 -4.5px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Full-width Lock Screen Screenshot Showcase */
+    .showcase-card {
+      padding: 14px;
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+
+    .showcase-frame {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--glass-border-strong);
+      background: #0a0e18;
+    }
+
+    .showcase-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .showcase-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 6px 2px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .showcase-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+    }
+
+    /* Features Grid (2x2) */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .feature-item {
+      padding: 22px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .feature-item:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-strong);
+    }
+
+    .feature-icon {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .feature-item h3 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .feature-item p {
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section wrapper */
+    .section-card {
+      padding: 32px;
+      margin-bottom: 28px;
+    }
+
+    .section-header {
+      margin-bottom: 22px;
+    }
+
+    .section-header h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    /* Fiat / Quick Donate Buttons */
+    .donate-platforms {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .platform-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--glass-border);
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+    }
+
+    .platform-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .platform-info h3 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .platform-info span {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+    }
+
+    .platform-arrow {
+      font-size: 1.2rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Crypto Wallets */
+    .crypto-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .crypto-header h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .crypto-note {
+      font-size: 0.8rem;
+      color: var(--warn);
+    }
+
+    .wallet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wallet-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      background: rgba(8, 11, 20, 0.65);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+    }
+
+    .wallet-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .wallet-network {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .net-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .wallet-addr {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      user-select: all;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--glass-border-strong);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .copy-btn.copied {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    /* Tally Embed */
+    .tally-wrapper {
+      background: rgba(8, 11, 20, 0.45);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .tally-fallback {
+      margin-top: 12px;
+      text-align: right;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .tally-fallback a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .tally-fallback a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      padding-top: 8px;
+    }
+
+    footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid var(--success);
+      color: var(--text-primary);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 28px 22px;
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      .donate-platforms {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .nav-link {
+        display: none;
+      }
+      .htc-tile {
+        width: 50px;
+        height: 70px;
+        font-size: 2.6rem;
+      }
+      .wallet-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .copy-btn {
+        width: 100%;
+        text-align: center;
+      }
+      .section-card {
+        padding: 22px 18px;
+      }
+      .tally-wrapper {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grid-overlay"></div>
+
+  <div class="container">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Lock Screen Video Player</span>
+      </div>
+      <div class="nav-actions">
+        <a href="#features" class="nav-link" data-i18n="navFeatures">Features</a>
+        <a href="#donate" class="nav-link" data-i18n="navDonate">Donate</a>
+        <a href="#feedback" class="nav-link" data-i18n="navFeedback">Feedback</a>
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="glass-card hero">
+      <!-- Authentic HTC Sense Thick-Glass Flip Clock & Media Player (Left) -->
+      <div class="htc-clock-card" aria-label="HTC Sense Flip Clock Preview">
+        <div class="htc-top-row">
+          <div class="htc-date" id="hudDate">MONDAY • DEC 21</div>
+          <div class="htc-lang-pill" id="hudLangBadge">EN</div>
+        </div>
+
+        <div class="htc-digits-row" id="flipClock">
+          <div class="htc-tile"><span class="htc-hinge-l"></span><span id="h1">1</span><span class="htc-hinge-r"></span></div>
+          <div class="htc-tile"><span class="htc-hinge-l"></span><span id="h2">8</span><span class="htc-hinge-r"></span></div>
+          <div class="htc-colon">:</div>
+          <div class="htc-tile"><span class="htc-hinge-l"></span><span id="m1">4</span><span class="htc-hinge-r"></span></div>
+          <div class="htc-tile"><span class="htc-hinge-l"></span><span id="m2">3</span><span class="htc-hinge-r"></span></div>
+        </div>
+
+        <div class="htc-caption">LOCKSCREEN</div>
+
+        <div class="htc-media-pill">
+          <div class="htc-media-title">
+            <span>♪</span>
+            <span>03. Aerial Boom Festival 2023 • 03:01 / 07:50</span>
+          </div>
+          <div class="htc-media-controls">
+            <div class="htc-seek-track"><div class="htc-seek-fill"></div></div>
+            <div class="htc-btns-cluster">
+              <span>⏮</span>
+              <span>⏸</span>
+              <span>⏭</span>
+              <span>🔊</span>
+              <div class="htc-vol-track">
+                <div class="htc-vol-fill"></div>
+                <div class="htc-vol-thumb"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Description & CTAs (Right) -->
+      <div>
+        <div class="badge" data-i18n="heroBadge">Windhawk Mod • Windows 11</div>
+        <h1 data-i18n="heroTitle">Full Video Player & HTC Sense HUD on Your Lock Screen</h1>
+        <p class="hero-desc" data-i18n="heroDesc">
+          Play MP4, WebM, and MKV videos with audio and folder playlists right on the Windows 11 Lock Screen — complete with on-screen media controls, volumetric HTC Sense Flip Clock, and an animated 3D Weather & System Telemetry HUD.
+        </p>
+        <div class="cta-row">
+          <a href="https://github.com/C0dmax/lock-screen-video-player" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="ctaGithub">
+            GitHub Repository ↗
+          </a>
+          <a href="#donate" class="btn btn-secondary" data-i18n="ctaSupport">
+            Support the Mod
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Lock Screen Screenshot Showcase (supports preview_1.webp / preview_1.png / preview_1.jpg) -->
+    <section class="glass-card showcase-card" id="showcaseSection">
+      <div class="showcase-frame">
+        <img
+          src="preview_1.webp"
+          onerror="if(this.src.endsWith('.webp')){this.src='preview_1.png';}else if(this.src.endsWith('.png')){this.src='preview_1.jpg';}else{document.getElementById('showcaseSection').style.display='none';}"
+          alt="Windows 11 Lock Screen running Lock Screen Video Player with HTC Sense Flip Clock and 3D Weather HUD" />
+      </div>
+      <div class="showcase-caption">
+        <span data-i18n="showcaseCaption">Real Windows 11 Lock Screen capture — full-screen video playback with HTC Flip Clock & 3D Weather HUD</span>
+        <span class="showcase-tag">Win + L</span>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="features-grid">
+      <div class="glass-card feature-item">
+        <span class="feature-icon">🎬</span>
+        <h3 data-i18n="f1Title">Video Player with Audio & Playlists</h3>
+        <p data-i18n="f1Desc">Plays .mp4, .webm, and .mkv files with sound, volume & playback speed control (0.25x–4x), folder auto-playlist, and per-video position resume across locks and reboots.</p>
+      </div>
+      <div class="glass-card feature-item">
+        <span class="feature-icon">🕰️</span>
+        <h3 data-i18n="f2Title">HTC Sense Flip Clock & Player Bar</h3>
+        <p data-i18n="f2Desc">Animated volumetric flip-digit tiles, date in 29 languages, keyboard layout & CAPS indicators, plus clickable seek bar, volume slider, and [⏮ ⏸ ⏭ 🔊] buttons.</p>
+      </div>
+      <div class="glass-card feature-item">
+        <span class="feature-icon">🌦️</span>
+        <h3 data-i18n="f3Title">3D Weather & Live Glass Effects</h3>
+        <p data-i18n="f3Desc">3D HTC Sense weather icons, 4-hour forecast, rain alerts, adaptive day/night glass tint, and live weather animations (raindrops on glass, lightning, snow, wind, stars).</p>
+      </div>
+      <div class="glass-card feature-item">
+        <span class="feature-icon">📊</span>
+        <h3 data-i18n="f4Title">PC Telemetry & Flexible Layout</h3>
+        <p data-i18n="f4Desc">Live GPU load/temp, RAM usage, battery status, and network pills. Independently toggle Video, Clock, or Weather HUD, swap Left/Right corners, or move widgets to the Top.</p>
+      </div>
+    </section>
+
+    <!-- Donations -->
+    <section id="donate" class="glass-card section-card">
+      <div class="section-header">
+        <h2 data-i18n="donateTitle">Support Development</h2>
+        <p data-i18n="donateSubtitle">
+          Lock Screen Video Player is free and open-source. If you enjoy having a real video player and HTC Sense widgets on your lock screen, you can support future updates below.
+        </p>
+      </div>
+
+      <div class="donate-platforms">
+        <a href="https://ko-fi.com/c0dmax" target="_blank" rel="noopener noreferrer" class="platform-card">
+          <div class="platform-info">
+            <h3>Ko-fi</h3>
+            <span data-i18n="kofiDesc">International cards, PayPal & Apple/Google Pay</span>
+          </div>
+          <span class="platform-arrow">↗</span>
+        </a>
+
+        <a href="https://pay.banka.bot/d0XGPND" target="_blank" rel="noopener noreferrer" class="platform-card">
+          <div class="platform-info">
+            <h3>Banka.bot</h3>
+            <span data-i18n="bankaDesc">Переводы в рублях (РФ карты и СБП)</span>
+          </div>
+          <span class="platform-arrow">↗</span>
+        </a>
+      </div>
+
+      <div class="crypto-header">
+        <h3 data-i18n="cryptoTitle">Direct Crypto Transfer</h3>
+        <span class="crypto-note" data-i18n="cryptoNote">⚠ Please match the exact network before sending</span>
+      </div>
+
+      <div class="wallet-list">
+        <!-- USDT TRC-20 -->
+        <div class="wallet-row">
+          <div class="wallet-meta">
+            <div class="wallet-network">
+              <span>USDT</span>
+              <span class="net-tag">TRC-20 (Tron)</span>
+            </div>
+            <div class="wallet-addr" id="addr-trc20">TR96b2BqmPpU47YpWhePRtoXTuEivqsRfg</div>
+          </div>
+          <button type="button" class="copy-btn" data-copy="TR96b2BqmPpU47YpWhePRtoXTuEivqsRfg" data-i18n="copyBtn">Copy</button>
+        </div>
+
+        <!-- USDT BEP-20 / BNB -->
+        <div class="wallet-row">
+          <div class="wallet-meta">
+            <div class="wallet-network">
+              <span>USDT / BNB</span>
+              <span class="net-tag">BEP-20 (BNB Smart Chain)</span>
+            </div>
+            <div class="wallet-addr" id="addr-bep20">0x566fF9C0a14806CF92B70e61683E5c6FB60fB692</div>
+          </div>
+          <button type="button" class="copy-btn" data-copy="0x566fF9C0a14806CF92B70e61683E5c6FB60fB692" data-i18n="copyBtn">Copy</button>
+        </div>
+
+        <!-- TON / USDT TON -->
+        <div class="wallet-row">
+          <div class="wallet-meta">
+            <div class="wallet-network">
+              <span>TON / USDT</span>
+              <span class="net-tag">TON Network</span>
+            </div>
+            <div class="wallet-addr" id="addr-ton">UQB3N5iblsQiklgF6G4Hhfioz-2FBp52Rsd2YrpNV7qJVDWj</div>
+          </div>
+          <button type="button" class="copy-btn" data-copy="UQB3N5iblsQiklgF6G4Hhfioz-2FBp52Rsd2YrpNV7qJVDWj" data-i18n="copyBtn">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feedback Form (Tally) -->
+    <section id="feedback" class="glass-card section-card">
+      <div class="section-header">
+        <h2 data-i18n="feedbackTitle">Feedback & Bug Reports</h2>
+        <p data-i18n="feedbackSubtitle">
+          Found a bug on your Windows build or have a feature idea? Attach your lsvp_debug.log or send a note directly below.
+        </p>
+      </div>
+
+      <div class="tally-wrapper">
+        <iframe
+          data-tally-src="https://tally.so/embed/2jrB6M?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+          loading="lazy"
+          width="100%"
+          height="520"
+          frameborder="0"
+          marginheight="0"
+          marginwidth="0"
+          title="Lock Screen Video Player Feedback">
+        </iframe>
+      </div>
+      <div class="tally-fallback">
+        <span data-i18n="tallyFallbackText">Form blocked by browser extension?</span>
+        <a href="https://tally.so/r/2jrB6M" target="_blank" rel="noopener noreferrer" data-i18n="tallyFallbackLink">Open in new tab ↗</a>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        Built by <a href="https://github.com/C0dmax" target="_blank" rel="noopener noreferrer">@C0dmax</a> •
+        <a href="https://github.com/C0dmax/lock-screen-video-player" target="_blank" rel="noopener noreferrer">Source Code on GitHub</a>
+      </p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Address copied!</div>
+
+  <script>
+    // Translations
+    const i18n = {
+      en: {
+        navFeatures: 'Features',
+        navDonate: 'Donate',
+        navFeedback: 'Feedback',
+        heroBadge: 'Windhawk Mod • Windows 11',
+        heroTitle: 'Full Video Player & HTC Sense HUD on Your Lock Screen',
+        heroDesc: 'Play MP4, WebM, and MKV videos with audio and folder playlists right on the Windows 11 Lock Screen — complete with on-screen media controls, volumetric HTC Sense Flip Clock, and an animated 3D Weather & System Telemetry HUD.',
+        ctaGithub: 'GitHub Repository ↗',
+        ctaSupport: 'Support the Mod',
+        showcaseCaption: 'Real Windows 11 Lock Screen capture — full-screen video playback with HTC Flip Clock & 3D Weather HUD',
+        f1Title: 'Video Player with Audio & Playlists',
+        f1Desc: 'Plays .mp4, .webm, and .mkv files with sound, volume & playback speed control (0.25x–4x), folder auto-playlist, and per-video position resume across locks and reboots.',
+        f2Title: 'HTC Sense Flip Clock & Player Bar',
+        f2Desc: 'Animated volumetric flip-digit tiles, date in 29 languages, keyboard layout & CAPS indicators, plus clickable seek bar, volume slider, and [⏮ ⏸ ⏭ 🔊] buttons.',
+        f3Title: '3D Weather & Live Glass Effects',
+        f3Desc: '3D HTC Sense weather icons, 4-hour forecast, rain alerts, adaptive day/night glass tint, and live weather animations (raindrops on glass, lightning, snow, wind, stars).',
+        f4Title: 'PC Telemetry & Flexible Layout',
+        f4Desc: 'Live GPU load/temp, RAM usage, battery status, and network pills. Independently toggle Video, Clock, or Weather HUD, swap Left/Right corners, or move widgets to the Top.',
+        donateTitle: 'Support Development',
+        donateSubtitle: 'Lock Screen Video Player is free and open-source. If you enjoy having a real video player and HTC Sense widgets on your lock screen, you can support future updates below.',
+        kofiDesc: 'International cards, PayPal & Apple/Google Pay',
+        bankaDesc: 'RUB transfers (Russian bank cards & SBP)',
+        cryptoTitle: 'Direct Crypto Transfer',
+        cryptoNote: '⚠ Please match the exact network before sending',
+        copyBtn: 'Copy',
+        copiedBtn: 'Copied',
+        toastMsg: 'Wallet address copied to clipboard',
+        feedbackTitle: 'Feedback & Bug Reports',
+        feedbackSubtitle: 'Found a bug on your Windows build or have a feature idea? Attach your lsvp_debug.log or send a note directly below.',
+        tallyFallbackText: 'Form blocked by browser extension?',
+        tallyFallbackLink: 'Open in new tab ↗'
+      },
+      ru: {
+        navFeatures: 'Возможности',
+        navDonate: 'Поддержать',
+        navFeedback: 'Обратная связь',
+        heroBadge: 'Мод для Windhawk • Windows 11',
+        heroTitle: 'Полноценный видеоплеер и виджеты HTC Sense на экране блокировки',
+        heroDesc: 'Запускайте любые видео MP4, WebM и MKV со звуком и плейлистами прямо на экране блокировки Windows 11 — с управлением воспроизведением, перекидными часами HTC Sense и анимированным 3D-виджетом погоды и телеметрии ПК.',
+        ctaGithub: 'Репозиторий GitHub ↗',
+        ctaSupport: 'Поддержать проект',
+        showcaseCaption: 'Реальный скриншот экрана блокировки Windows 11 — видео на весь экран, перекидные часы HTC и 3D-погода',
+        f1Title: 'Видеоплеер со звуком и плейлистами',
+        f1Desc: 'Воспроизводит .mp4, .webm и .mkv со звуком, регулировкой громкости и скорости (0.25x–4x), автопереключением файлов из папки и сохранением позиции для каждого видео.',
+        f2Title: 'Перекидные часы HTC Sense и пульт плеера',
+        f2Desc: 'Объёмные анимированные цифры, дата на 29 языках, индикаторы раскладки и CAPS, а также перемотка (seek bar), ползунок громкости и кнопки [⏮ ⏸ ⏭ 🔊] прямо на экране.',
+        f3Title: '3D-погода и живые эффекты на стекле',
+        f3Desc: 'Объёмные иконки погоды HTC Sense, прогноз на 4 часа, предупреждения о дожде, дневной/ночной оттенок стекла и анимации (капли дождя, молнии, снег, ветер, звёзды).',
+        f4Title: 'Телеметрия ПК и гибкая настройка',
+        f4Desc: 'Загрузка и температура GPU, память RAM, заряд батареи и статус сети. Можно отдельно включать видео, часы или погоду, менять углы местами или переносить виджеты вверх.',
+        donateTitle: 'Поддержать разработку',
+        donateSubtitle: 'Lock Screen Video Player полностью бесплатен и открыт. Если вам нравится полноценный плеер и виджеты HTC Sense на экране блокировки — буду рад поддержке.',
+        kofiDesc: 'Зарубежные карты, PayPal, Apple / Google Pay',
+        bankaDesc: 'Переводы в рублях (карты РФ и СБП)',
+        cryptoTitle: 'Прямой перевод в криптовалюте',
+        cryptoNote: '⚠ Обязательно проверяйте сеть перед отправкой',
+        copyBtn: 'Копировать',
+        copiedBtn: 'Скопировано',
+        toastMsg: 'Адрес кошелька скопирован',
+        feedbackTitle: 'Отзывы и баг-репорты',
+        feedbackSubtitle: 'Нашли баг на своей сборке Windows или есть идея для обновления? Прикрепите lsvp_debug.log или напишите через форму ниже.',
+        tallyFallbackText: 'Форму блокирует расширение браузера?',
+        tallyFallbackLink: 'Открыть в новой вкладке ↗'
+      }
+    };
+
+    let currentLang = 'en';
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const dict = i18n[lang];
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      document.getElementById('hudLangBadge').textContent = lang.toUpperCase();
+      updateClock();
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+    });
+
+    // Live HTC Flip Clock & Date
+    function pad(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const hh = pad(now.getHours());
+      const mm = pad(now.getMinutes());
+
+      document.getElementById('h1').textContent = hh[0];
+      document.getElementById('h2').textContent = hh[1];
+      document.getElementById('m1').textContent = mm[0];
+      document.getElementById('m2').textContent = mm[1];
+
+      const locale = currentLang === 'ru' ? 'ru-RU' : 'en-US';
+      const weekday = now.toLocaleDateString(locale, { weekday: 'long' });
+      const monthDay = now.toLocaleDateString(locale, { month: 'short', day: 'numeric' });
+      document.getElementById('hudDate').textContent = `${weekday}  •  ${monthDay}`.toUpperCase();
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Copy Crypto Addresses + Toast
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const address = btn.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(address);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = address;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+
+        const dict = i18n[currentLang];
+        btn.textContent = dict.copiedBtn;
+        btn.classList.add('copied');
+        showToast(dict.toastMsg);
+
+        setTimeout(() => {
+          btn.textContent = i18n[currentLang].copyBtn;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    });
+
+    // Load Tally embeds cleanly
+    if (typeof Tally !== 'undefined') {
+      Tally.loadEmbeds();
+    } else {
+      document.querySelectorAll('iframe[data-tally-src]:not([src])').forEach((iframe) => {
+        iframe.src = iframe.dataset.tallySrc;
+      });
+    }
+  </script>
+</body>
+</html>
