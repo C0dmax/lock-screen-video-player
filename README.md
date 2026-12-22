@@ -1,5 +1,7 @@
 # Lock Screen Video Player
 
+> **Full Compatibility with [Lock Screen Clock Styler](https://windhawk.net/mods/lock-screen-clock-styler):** Our video layer renders strictly underneath `LockApp.exe`'s XAML clock & widget layer, automatically hiding the built-in Flip Clock when `Lock Screen Clock Styler` is active so you can pair 60 FPS video + Weather HUD with your favorite custom clock.
+
 All-in-one **Windows 11 Lock Screen Video Player** with an integrated **HTC Sense / Frutiger Aero** thick-glass Flip Clock, interactive media controls, and 3D Weather & System Telemetry HUD — built as a standalone [Windhawk](https://windhawk.net/) mod with zero external scripts.
 
 🌐 **Website, Live Widget Preview, Support & Feedback:** https://c0dmax.github.io/lock-screen-video-player/
@@ -20,7 +22,11 @@ All-in-one **Windows 11 Lock Screen Video Player** with an integrated **HTC Sens
 - **HTC Sense Flip Clock & Media Controls:** animated flip-digit tiles, native locale date, keyboard layout & `CAPS` lock indicators, clickable seek bar, volume slider, and playback buttons directly on the lock screen.
 - **3D Weather & Live Glass Effects:** auto-downloads 3D HTC Sense weather icons (`iamBiB/lovelace-htc-flipclock-weather`, MIT), fetches live weather & 4-hour forecast via Open-Meteo, adapts day/night glass tint, and animates raindrops, lightning, snow, wind, and stars on the glass.
 - **PC Telemetry & Flexible Layout:** live GPU load/temp, RAM usage, battery status, and network pills. Independently toggle Video, Clock, or Weather HUD, swap Left/Right corners, or move widgets to the Top.
+- **Lock Screen Clock Styler Compatibility:** built-in auto-detection keeps the video layer below `WindhawkMacosGlassClockContainer` and hides our Flip Clock automatically when [Lock Screen Clock Styler](https://windhawk.net/mods/lock-screen-clock-styler) is active.
 - **Diagnostic Logging:** optional rolling log (max 2 MB) saved to `LocalState\Logs\lsvp_debug.log` for bug reports.
+
+## Compatibility
+- **[Lock Screen Clock Styler](https://windhawk.net/mods/lock-screen-clock-styler):** The video layer (`ZIndex = 0`) renders strictly below `LockApp.exe`'s XAML clock container (`ZIndex = 15`). By default (`Lock Screen Clock Styler compatibility = Auto`), our built-in Flip Clock hides automatically so there are no duplicate clocks — or you can force Background/Styler mode (`Always`) or keep our Flip Clock (`Off`) in mod settings.
 
 ## Setup
 1. Install **Lock Screen Video Player** in [Windhawk](https://windhawk.net/) (or compile `lock-screen-video-player.wh.cpp`).
@@ -41,3 +47,5 @@ All-in-one **Windows 11 Lock Screen Video Player** with an integrated **HTC Sens
   ```powershell
   reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" /v FilterAdministratorToken /t REG_DWORD /d 1 /f
   ```
+
+ver.banka-II934
