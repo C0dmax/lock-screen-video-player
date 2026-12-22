@@ -35,3 +35,9 @@ All-in-one **Windows 11 Lock Screen Video Player** with an integrated **HTC Sens
 ## Support & Feedback
 - 🌐 **Project Page & Donations:** https://c0dmax.github.io/lock-screen-video-player/
 - 🐛 **Bug Reports & Feature Requests:** [Feedback Form](https://tally.so/r/2jrB6M) (you can attach `LocalState\Logs\lsvp_debug.log`)
+
+## Troubleshooting
+- **Built-in `Administrator` account:** Windows 11 disables UWP apps (including `LockApp.exe`) on the hidden built-in `Administrator` account by default. Either use a regular user account with administrator privileges, or enable UAC Admin Approval Mode for built-in Administrator and reboot:
+  ```powershell
+  reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" /v FilterAdministratorToken /t REG_DWORD /d 1 /f
+  ```
