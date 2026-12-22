@@ -1,2 +1,37 @@
-# lock-screen-video-player
-Windows 11 Lock Screen Video Player with HTC Sense Flip Clock, 3D Weather &amp; Telemetry HUD (Windhawk Mod)
+# Lock Screen Video Player
+
+All-in-one **Windows 11 Lock Screen Video Player** with an integrated **HTC Sense / Frutiger Aero** thick-glass Flip Clock, interactive media controls, and 3D Weather & System Telemetry HUD — built as a standalone [Windhawk](https://windhawk.net/) mod with zero external scripts.
+
+🌐 **Website, Live Widget Preview, Support & Feedback:** https://c0dmax.github.io/lock-screen-video-player/
+
+---
+
+![Full HUD Preview](preview_1.webp)
+
+![Minimal Player Bar Mode](preview_2.webp)
+
+## Features
+- **60 FPS Hardware-Accelerated Video Wallpaper:** plays `.mp4`, `.webm`, and `.mkv` videos with audio inside `LockApp.exe`, automatically pausing on unlock (0% desktop GPU/CPU) and remembering playback position per video across locks, playlists, and reboots.
+- **Folder Playlist Mode:** leave **Video filename** empty to auto-play all videos in `LocalState` (or auto-advance to the next video when the current one ends).
+- **3 HUD Display Modes:**
+  - **Full HUD:** volumetric **HTC Sense / Frutiger Aero** Flip Clock + 3D Weather & Telemetry HUD.
+  - **Minimal Player Bar:** compact bottom capsule (`Prev / Play / Next`, seek bar, timer, mute & volume) that auto-dims after 3s of mouse inactivity and wakes on movement.
+  - **Clean Ambient:** pure full-screen video wallpaper with all UI hidden and audio muted.
+- **HTC Sense Flip Clock & Media Controls:** animated flip-digit tiles, native locale date, keyboard layout & `CAPS` lock indicators, clickable seek bar, volume slider, and playback buttons directly on the lock screen.
+- **3D Weather & Live Glass Effects:** auto-downloads 3D HTC Sense weather icons (`iamBiB/lovelace-htc-flipclock-weather`, MIT), fetches live weather & 4-hour forecast via Open-Meteo, adapts day/night glass tint, and animates raindrops, lightning, snow, wind, and stars on the glass.
+- **PC Telemetry & Flexible Layout:** live GPU load/temp, RAM usage, battery status, and network pills. Independently toggle Video, Clock, or Weather HUD, swap Left/Right corners, or move widgets to the Top.
+- **Diagnostic Logging:** optional rolling log (max 2 MB) saved to `LocalState\Logs\lsvp_debug.log` for bug reports.
+
+## Setup
+1. Install **Lock Screen Video Player** in [Windhawk](https://windhawk.net/) (or compile `lock-screen-video-player.wh.cpp`).
+2. Open Explorer or `Win + R` and navigate to:
+   ```text
+   %LocalAppData%\Packages\Microsoft.LockApp_cw5n1h2txyewy\LocalState
+   ```
+3. **Copy** (`Ctrl+C` → `Ctrl+V`, do **not** Cut/Move) your `.mp4`, `.webm`, or `.mkv` files into that folder.
+4. Leave **Video filename or full path** empty to auto-play all videos in `LocalState`, or enter a specific filename (e.g. `wallpaper.mp4`).
+5. Press `Win + L` to lock your screen and enjoy!
+
+## Support & Feedback
+- 🌐 **Project Page & Donations:** https://c0dmax.github.io/lock-screen-video-player/
+- 🐛 **Bug Reports & Feature Requests:** [Feedback Form](https://tally.so/r/2jrB6M) (you can attach `LocalState\Logs\lsvp_debug.log`)
