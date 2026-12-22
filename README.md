@@ -47,5 +47,3 @@ All-in-one **Windows 11 Lock Screen Video Player** with an integrated **HTC Sens
   ```powershell
   reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" /v FilterAdministratorToken /t REG_DWORD /d 1 /f
   ```
-
-ver.banka-II934
