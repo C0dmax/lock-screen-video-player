@@ -1,5 +1,7 @@
 # Lock Screen Video Player
 
+🌐 **English** | [Español](README.es.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [简体中文](README.zh.md)
+
 > **Full Compatibility with [Lock Screen Clock Styler](https://windhawk.net/mods/lock-screen-clock-styler):** Our video layer renders strictly underneath `LockApp.exe`'s XAML clock & widget layer, automatically hiding the built-in Flip Clock when `Lock Screen Clock Styler` is active so you can pair 60 FPS video + Weather HUD with your favorite custom clock.
 
 All-in-one **Windows 11 Lock Screen Video Player** with an integrated **HTC Sense / Frutiger Aero** thick-glass Flip Clock, interactive media controls, and 3D Weather & System Telemetry HUD — built as a standalone [Windhawk](https://windhawk.net/) mod with zero external scripts.

@@ -6,6 +6,8 @@
   <title>Lock Screen Video Player — Windhawk Mod for Windows 11</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1222'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cpolygon points='25,18 47,32 25,46' fill='%2338bdf8'/%3E%3C/svg%3E" />
   <meta name="description" content="Play MP4, WebM, and MKV videos with audio, folder playlists, HTC Sense Flip Clock, media controls, and 3D Weather & System Telemetry HUD on your Windows 11 Lock Screen." />
+  <meta property="og:title" content="Lock Screen Video Player — Windhawk Mod for Windows 11" />
+  <meta property="og:description" content="Play MP4, WebM, and MKV videos with audio, folder playlists, HTC Sense Flip Clock, media controls, and 3D Weather & System Telemetry HUD on your Windows 11 Lock Screen." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -119,6 +121,7 @@
     .nav-actions {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
     }
 
@@ -129,6 +132,7 @@
       font-weight: 500;
       padding: 6px 12px;
       border-radius: 999px;
+      white-space: nowrap;
       transition: color 0.2s, background 0.2s;
     }
 
@@ -160,30 +164,38 @@
 
     .lang-toggle {
       display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: rgba(0, 0, 0, 0.42);
       border: 1px solid var(--glass-border);
       border-radius: 999px;
-      padding: 3px;
+      padding: 4px 10px 4px 11px;
       margin-left: 4px;
-    }
-
-    .lang-btn {
-      border: none;
-      background: transparent;
       color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 4px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s;
+      transition: border-color 0.2s, background 0.2s;
     }
 
-    .lang-btn.active {
-      background: linear-gradient(135deg, #38bdf8, #6366f1);
-      color: #040a14;
-      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.35);
+    .lang-toggle:hover,
+    .lang-toggle:focus-within {
+      border-color: var(--glass-border-strong);
+      background: rgba(15, 23, 42, 0.72);
+    }
+
+    .lang-select {
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding-right: 4px;
+    }
+
+    .lang-select option {
+      background: #0d1424;
+      color: #f4f7fd;
     }
 
     /* Thick Glass Shell */
@@ -1289,8 +1301,17 @@
         <a href="#donate" class="nav-link nav-link-donate"><svg class="heart-icon" width="14" height="14" viewBox="0 0 24 24" fill="#f43f5e" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span data-i18n="navDonate">Donate</span></a>
         <a href="#feedback" class="nav-link" data-i18n="navFeedback">Feedback</a>
         <div class="lang-toggle" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn active" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <select id="langSelect" class="lang-select" aria-label="Language">
+            <option value="en">EN · English</option>
+            <option value="es">ES · Español</option>
+            <option value="pt">PT · Português</option>
+            <option value="ru">RU · Русский</option>
+            <option value="de">DE · Deutsch</option>
+            <option value="fr">FR · Français</option>
+            <option value="it">IT · Italiano</option>
+            <option value="zh">ZH · 简体中文</option>
+          </select>
         </div>
       </div>
     </header>
@@ -1597,8 +1618,8 @@
 
     <footer>
       <p>
-        Built by <a href="https://github.com/C0dmax" target="_blank" rel="noopener noreferrer">@C0dmax</a> •
-        <a href="https://github.com/C0dmax/lock-screen-video-player" target="_blank" rel="noopener noreferrer">Source Code on GitHub</a>
+        <span data-i18n="footerBuiltBy">Built by</span> <a href="https://github.com/C0dmax" target="_blank" rel="noopener noreferrer">@C0dmax</a> •
+        <a href="https://github.com/C0dmax/lock-screen-video-player" target="_blank" rel="noopener noreferrer" data-i18n="footerSource">Source Code on GitHub</a>
       </p>
     </footer>
   </div>
@@ -1606,8 +1627,13 @@
   <div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
 
   <script>
+    const SUPPORTED_LANGS = ['en', 'es', 'pt', 'ru', 'de', 'fr', 'it', 'zh'];
+    const STORAGE_KEY = 'lsvp_lang';
+
     const i18n = {
       en: {
+        metaTitle: 'Lock Screen Video Player — Windhawk Mod for Windows 11',
+        metaDesc: 'Hardware-accelerated 60 FPS video wallpaper player with audio, HTC Sense Flip Clock, Lock Screen Clock Styler compatibility, and 3D Weather HUD for Windows 11 Lock Screen.',
         navPreview: 'Preview',
         navFeatures: 'Features',
         navInstall: 'Install',
@@ -1634,7 +1660,7 @@
         stockNote: 'Stock Windows 11 Lock Screen — static wallpaper only',
         badgeBefore: 'Before',
         badgeAfter: 'With Mod',
-        showcaseCaption: 'Real Windows 11 Lock Screen capture — full-screen video playback with HTC Flip Clock & 3D Weather HUD',
+        showcaseCaption: 'Real Windows 11 Lock Screen capture — full-screen video playback with HTC Sense Flip Clock & 3D Weather HUD',
         showcaseCaptionMin: 'Minimal Player Bar mode — clean full-screen video with auto-hiding bottom capsule',
         f1Title: 'Video Player with Audio & Playlists',
         f1Desc: 'Plays .mp4, .webm, and .mkv files with audio inside LockApp.exe, auto-advances folder playlists, pauses cleanly on unlock (0% desktop GPU/CPU), and remembers playback position per video.',
@@ -1645,11 +1671,11 @@
         f4Title: 'PC Telemetry & Flexible Layout',
         f4Desc: 'Live GPU load/temp, RAM usage, battery status, and network pills. Independently toggle Video, Clock, or Weather HUD, swap Left/Right corners, or move widgets to the Top.',
         installTitle: 'Quick Setup in 3 Steps',
-        installSubtitle: 'Zero external scripts required — drop your videos into LockApp LocalState and lock your PC.',
+        installSubtitle: 'Zero external scripts required — drop your videos into LockApp.exe LocalState and lock your PC.',
         s1Title: 'Install via Windhawk',
         s1Desc: 'Add Lock Screen Video Player in Windhawk from the mod catalog or compile lock-screen-video-player.wh.cpp.',
         s2Title: 'Drop Videos in LocalState',
-        s2Desc: 'Copy any .mp4, .webm, or .mkv files into the LockApp LocalState folder below for automatic playlist playback.',
+        s2Desc: 'Copy any .mp4, .webm, or .mkv files into the LockApp.exe LocalState folder below for automatic playlist playback.',
         s3Title: 'Press Win + L',
         s3Desc: 'Lock your screen to see hardware-accelerated video, flip clock, and 3D weather HUD immediately.',
         donateTitle: 'Support Development',
@@ -1664,9 +1690,139 @@
         feedbackTitle: 'Feedback & Bug Reports',
         feedbackSubtitle: 'Found a bug on your Windows build or have a feature idea? Attach LocalState\\Logs\\lsvp_debug.log or send a note directly below.',
         tallyFallbackText: 'Form blocked by browser extension?',
-        tallyFallbackLink: 'Open in new tab ↗'
+        tallyFallbackLink: 'Open in new tab ↗',
+        footerBuiltBy: 'Built by',
+        footerSource: 'Source Code on GitHub'
+      },
+      es: {
+        metaTitle: 'Lock Screen Video Player — Mod de Windhawk para Windows 11',
+        metaDesc: 'Reproductor de video de fondo a 60 FPS con aceleración por hardware, audio, reloj abatible HTC Sense, compatibilidad con Lock Screen Clock Styler y HUD de clima 3D para Windows 11.',
+        navPreview: 'Vista previa',
+        navFeatures: 'Funciones',
+        navInstall: 'Instalación',
+        navDonate: 'Apoyar',
+        navFeedback: 'Comentarios',
+        heroBadge: 'Mod de Windhawk • Windows 11',
+        heroTitle: 'Reproductor de video completo y widgets HTC Sense en tu pantalla de bloqueo',
+        heroDesc: 'Reproduce videos MP4, WebM y MKV con audio y listas de carpetas directamente en la pantalla de bloqueo de Windows 11, junto con un reloj abatible HTC Sense, controles multimedia y un HUD 3D de clima y telemetría.',
+        pillFps: '60 FPS por hardware',
+        pillIdle: '0% GPU al desbloquear',
+        pillStandalone: 'C++ / WinRT autónomo',
+        pillCompat: 'Compatible con Lock Screen Clock Styler',
+        ctaGithub: 'Repositorio en GitHub ↗',
+        ctaSupport: 'Apoyar el proyecto',
+        stageLive: 'Vista previa interactiva',
+        sceneClear: 'Despejado',
+        sceneNight: 'Noche',
+        sceneRain: 'Lluvia',
+        sceneSnow: 'Nieve',
+        compareTitle: 'Pantalla de bloqueo de Windows 11: Antes y Después',
+        compareSubtitle: 'Arrastra el control deslizante para comparar la pantalla de bloqueo original de Windows 11 con Lock Screen Video Player en vivo.',
+        modeFull: 'HUD completo',
+        modeMinimal: 'Barra mínima',
+        stockNote: 'Pantalla de bloqueo original de Windows 11 — solo fondo estático',
+        badgeBefore: 'Antes',
+        badgeAfter: 'Con el mod',
+        showcaseCaption: 'Captura real de la pantalla de bloqueo de Windows 11 — video a pantalla completa con reloj HTC Sense y HUD de clima 3D',
+        showcaseCaptionMin: 'Modo barra mínima — video limpio a pantalla completa con cápsula inferior ocultable',
+        f1Title: 'Reproductor de video con audio y listas',
+        f1Desc: 'Reproduce .mp4, .webm y .mkv con audio dentro de LockApp.exe, avanza automáticamente en la carpeta, se pausa al desbloquear (0% GPU/CPU) y recuerda la posición de cada video.',
+        f2Title: 'Reloj abatible HTC Sense y barra multimedia',
+        f2Desc: 'Dígitos abatibles volumétricos, fecha en idioma del sistema, indicadores de teclado y Bloq Mayús, barra de progreso y volumen, además de compatibilidad automática con Lock Screen Clock Styler.',
+        f3Title: 'Clima 3D y efectos en vivo sobre cristal',
+        f3Desc: 'Iconos de clima 3D HTC Sense, pronóstico de 4 horas, alertas de lluvia, tinte adaptativo día/noche y animaciones en vivo (gotas de lluvia, rayos, nieve, viento, estrellas).',
+        f4Title: 'Telemetría del PC y diseño flexible',
+        f4Desc: 'Carga y temperatura de GPU, uso de RAM, batería y estado de red en vivo. Activa por separado video, reloj o clima, intercambia esquinas o mueve los widgets arriba.',
+        installTitle: 'Instalación rápida en 3 pasos',
+        installSubtitle: 'Sin scripts externos: coloca tus videos en LocalState de LockApp.exe y bloquea tu PC.',
+        s1Title: 'Instalar desde Windhawk',
+        s1Desc: 'Añade Lock Screen Video Player desde el catálogo de Windhawk o compila lock-screen-video-player.wh.cpp.',
+        s2Title: 'Copia videos a LocalState',
+        s2Desc: 'Copia archivos .mp4, .webm o .mkv en la carpeta LocalState de abajo para reproducirlos automáticamente.',
+        s3Title: 'Pulsa Win + L',
+        s3Desc: 'Bloquea tu pantalla para ver al instante el video fluido, el reloj abatible y el HUD de clima 3D.',
+        donateTitle: 'Apoyar el desarrollo',
+        donateSubtitle: 'Lock Screen Video Player es gratuito y de código abierto. Si disfrutas tener un reproductor real y widgets HTC Sense en tu pantalla de bloqueo, puedes apoyar futuras mejoras abajo.',
+        kofiDesc: 'Tarjetas internacionales, PayPal y Apple/Google Pay',
+        bankaDesc: 'Transferencias en RUB (tarjetas rusas y SBP)',
+        cryptoTitle: 'Transferencia directa en cripto',
+        cryptoNote: '⚠ Verifica exactamente la red antes de enviar',
+        copyBtn: 'Copiar',
+        copiedBtn: 'Copiado',
+        toastMsg: 'Copiado al portapapeles',
+        feedbackTitle: 'Comentarios y reporte de errores',
+        feedbackSubtitle: '¿Encontraste un error en tu versión de Windows o tienes una idea? Adjunta LocalState\\Logs\\lsvp_debug.log o envíanos un mensaje abajo.',
+        tallyFallbackText: '¿El formulario está bloqueado por una extensión?',
+        tallyFallbackLink: 'Abrir en nueva pestaña ↗',
+        footerBuiltBy: 'Creado por',
+        footerSource: 'Código fuente en GitHub'
+      },
+      pt: {
+        metaTitle: 'Lock Screen Video Player — Mod Windhawk para Windows 11',
+        metaDesc: 'Reprodutor de vídeo 60 FPS com aceleração por hardware, áudio, relógio flip HTC Sense, compatibilidade com Lock Screen Clock Styler e HUD de clima 3D para a tela de bloqueio do Windows 11.',
+        navPreview: 'Prévia',
+        navFeatures: 'Recursos',
+        navInstall: 'Instalação',
+        navDonate: 'Apoiar',
+        navFeedback: 'Feedback',
+        heroBadge: 'Mod Windhawk • Windows 11',
+        heroTitle: 'Reprodutor de vídeo completo e widgets HTC Sense na tela de bloqueio',
+        heroDesc: 'Reproduza vídeos MP4, WebM e MKV com áudio e playlists de pastas diretamente na tela de bloqueio do Windows 11 — com relógio flip HTC Sense, controles de mídia e HUD 3D de clima e telemetria do PC.',
+        pillFps: '60 FPS por hardware',
+        pillIdle: '0% GPU ao desbloquear',
+        pillStandalone: 'C++ / WinRT autônomo',
+        pillCompat: 'Compatível com Lock Screen Clock Styler',
+        ctaGithub: 'Repositório GitHub ↗',
+        ctaSupport: 'Apoiar o projeto',
+        stageLive: 'Prévia interativa dos widgets',
+        sceneClear: 'Limpo',
+        sceneNight: 'Noite',
+        sceneRain: 'Chuva',
+        sceneSnow: 'Neve',
+        compareTitle: 'Tela de bloqueio do Windows 11: Antes e Depois',
+        compareSubtitle: 'Arraste o controle deslizante para comparar a tela de bloqueio padrão do Windows 11 com o Lock Screen Video Player ativo.',
+        modeFull: 'HUD completo',
+        modeMinimal: 'Barra mínima',
+        stockNote: 'Tela de bloqueio padrão do Windows 11 — apenas imagem estática',
+        badgeBefore: 'Antes',
+        badgeAfter: 'Com o mod',
+        showcaseCaption: 'Captura real da tela de bloqueio do Windows 11 — vídeo em tela cheia com relógio HTC Sense e HUD de clima 3D',
+        showcaseCaptionMin: 'Modo Barra Mínima — vídeo limpo em tela cheia com cápsula inferior retrátil',
+        f1Title: 'Player de vídeo com áudio e playlists',
+        f1Desc: 'Reproduz .mp4, .webm e .mkv com áudio dentro do LockApp.exe, avança automaticamente na pasta, pausa ao desbloquear (0% GPU/CPU) e lembra a posição de cada vídeo.',
+        f2Title: 'Relógio flip HTC Sense e barra de mídia',
+        f2Desc: 'Dígitos flip volumétricos, data no idioma do sistema, indicadores de teclado e Caps Lock, barra de progresso e volume — além de compatibilidade automática com Lock Screen Clock Styler.',
+        f3Title: 'Clima 3D e efeitos ao vivo no vidro',
+        f3Desc: 'Ícones de clima 3D HTC Sense, previsão de 4 horas, alertas de chuva, tonalidade adaptativa dia/noite e animações ao vivo (gotas de chuva, raios, neve, vento, estrelas).',
+        f4Title: 'Telemetria do PC e layout flexível',
+        f4Desc: 'Uso e temperatura da GPU, consumo de RAM, bateria e rede em tempo real. Ative vídeo, relógio ou clima separadamente, troque os cantos ou mova os widgets para o topo.',
+        installTitle: 'Instalação rápida em 3 passos',
+        installSubtitle: 'Sem scripts externos — coloque seus vídeos na pasta LocalState do LockApp.exe e bloqueie o PC.',
+        s1Title: 'Instale pelo Windhawk',
+        s1Desc: 'Adicione o Lock Screen Video Player no catálogo do Windhawk ou compile o lock-screen-video-player.wh.cpp.',
+        s2Title: 'Coloque vídeos em LocalState',
+        s2Desc: 'Copie arquivos .mp4, .webm ou .mkv para a pasta LocalState abaixo para reprodução automática.',
+        s3Title: 'Pressione Win + L',
+        s3Desc: 'Bloqueie a tela para ver vídeo acelerado por hardware, relógio flip e HUD de clima 3D na hora.',
+        donateTitle: 'Apoiar o desenvolvimento',
+        donateSubtitle: 'O Lock Screen Video Player é gratuito e de código aberto. Se você curte ter um player real e widgets HTC Sense na tela de bloqueio, apoie futuras atualizações abaixo.',
+        kofiDesc: 'Cartões internacionais, PayPal e Apple/Google Pay',
+        bankaDesc: 'Transferências em RUB (cartões russos e SBP)',
+        cryptoTitle: 'Transferência direta em cripto',
+        cryptoNote: '⚠ Confira exatamente a rede antes de enviar',
+        copyBtn: 'Copiar',
+        copiedBtn: 'Copiado',
+        toastMsg: 'Copiado para a área de transferência',
+        feedbackTitle: 'Feedback e relato de bugs',
+        feedbackSubtitle: 'Encontrou um bug na sua versão do Windows ou tem uma sugestão? Anexe LocalState\\Logs\\lsvp_debug.log ou envie uma mensagem abaixo.',
+        tallyFallbackText: 'Formulário bloqueado por extensão do navegador?',
+        tallyFallbackLink: 'Abrir em nova aba ↗',
+        footerBuiltBy: 'Desenvolvido por',
+        footerSource: 'Código-fonte no GitHub'
       },
       ru: {
+        metaTitle: 'Lock Screen Video Player — Мод Windhawk для Windows 11',
+        metaDesc: 'Аппаратный видеоплеер 60 FPS со звуком, перекидными часами HTC Sense, совместимостью с Lock Screen Clock Styler и 3D-виджетом погоды для экрана блокировки Windows 11.',
         navPreview: 'Превью',
         navFeatures: 'Возможности',
         navInstall: 'Установка',
@@ -1687,24 +1843,24 @@
         sceneRain: 'Дождь',
         sceneSnow: 'Снег',
         compareTitle: 'Экран блокировки Windows 11: До и После',
-        compareSubtitle: 'Потяните ползунок, чтобы сравнить стандартный экран блокировки Windows 11 с работающим модом.',
+        compareSubtitle: 'Потяните ползунок, чтобы сравнить стандартный экран блокировки Windows 11 с работающим Lock Screen Video Player.',
         modeFull: 'Полный HUD',
         modeMinimal: 'Нижняя полоска',
         stockNote: 'Стандартный экран блокировки Windows 11 — только статичная картинка',
         badgeBefore: 'До',
         badgeAfter: 'С модом',
-        showcaseCaption: 'Реальный скриншот экрана блокировки Windows 11 — видео на весь экран, перекидные часы HTC и 3D-погода',
+        showcaseCaption: 'Реальный скриншот экрана блокировки Windows 11 — видео на весь экран, перекидные часы HTC Sense и 3D-погода',
         showcaseCaptionMin: 'Режим Minimal Player Bar — чистое видео на весь экран и компактная нижняя панель',
         f1Title: 'Видеоплеер со звуком и плейлистами',
         f1Desc: 'Воспроизводит .mp4, .webm и .mkv со звуком внутри LockApp.exe, автоматически листает видео из папки, ставит паузу при входе (0% нагрузки) и запоминает позицию для каждого ролика.',
         f2Title: 'Перекидные часы HTC Sense и пульт плеера',
         f2Desc: 'Объёмные перекидные цифры, дата на системном языке, раскладка и CAPS, перемотка (seek bar) и громкость — плюс полная автосовместимость с популярным модом Lock Screen Clock Styler.',
         f3Title: '3D-погода и живые эффекты на стекле',
-        f3Desc: 'Объёмные иконки погоды HTC Sense, прогноз на 4 часа, предупреждения о дожде, адаптивный оттенок стекла и живые анимации на стекле (капли дождя, молнии, снег, ветер, звёзды).',
+        f3Desc: 'Объёмные иконки погоды HTC Sense, прогноз на 4 часа, предупреждения об осадках, адаптивный оттенок стекла и живые анимации на стекле (капли дождя, молнии, снег, ветер, звёзды).',
         f4Title: 'Телеметрия ПК и гибкая компоновка',
         f4Desc: 'Загрузка и температура GPU, память RAM, заряд батареи и статус сети. Можно отдельно включать видео, часы или погоду, менять углы местами или переносить виджеты вверх.',
         installTitle: 'Быстрая установка за 3 шага',
-        installSubtitle: 'Никаких сторонних скриптов — просто положите видео в папку LocalState и заблокируйте ПК.',
+        installSubtitle: 'Никаких сторонних скриптов — просто положите видео в папку LocalState процесса LockApp.exe и заблокируйте ПК.',
         s1Title: 'Установите через Windhawk',
         s1Desc: 'Найдите Lock Screen Video Player в каталоге Windhawk или скомпилируйте lock-screen-video-player.wh.cpp.',
         s2Title: 'Положите видео в LocalState',
@@ -1723,34 +1879,316 @@
         feedbackTitle: 'Отзывы и баг-репорты',
         feedbackSubtitle: 'Нашли баг на своей сборке Windows или есть идея для обновления? Прикрепите LocalState\\Logs\\lsvp_debug.log или напишите через форму ниже.',
         tallyFallbackText: 'Форму блокирует расширение браузера?',
-        tallyFallbackLink: 'Открыть в новой вкладке ↗'
+        tallyFallbackLink: 'Открыть в новой вкладке ↗',
+        footerBuiltBy: 'Автор:',
+        footerSource: 'Исходный код на GitHub'
+      },
+      de: {
+        metaTitle: 'Lock Screen Video Player — Windhawk-Mod für Windows 11',
+        metaDesc: 'Hardwarebeschleunigter 60-FPS-Video-Player mit Audio, HTC Sense Flip-Clock, Lock Screen Clock Styler-Kompatibilität und 3D-Wetter-HUD für den Windows 11-Sperrbildschirm.',
+        navPreview: 'Vorschau',
+        navFeatures: 'Funktionen',
+        navInstall: 'Installation',
+        navDonate: 'Spenden',
+        navFeedback: 'Feedback',
+        heroBadge: 'Windhawk-Mod • Windows 11',
+        heroTitle: 'Vollständiger Videoplayer & HTC Sense-Widgets auf dem Sperrbildschirm',
+        heroDesc: 'Spiele MP4-, WebM- und MKV-Videos mit Ton und Ordner-Playlists direkt auf dem Windows 11-Sperrbildschirm ab — kombiniert mit einer plastischen HTC Sense Flip-Clock, Mediensteuerung sowie 3D-Wetter- und PC-Telemetrie-HUD.',
+        pillFps: '60 FPS Hardware',
+        pillIdle: '0 % GPU nach Entsperrung',
+        pillStandalone: 'Eigenständiges C++ / WinRT',
+        pillCompat: 'Kompatibel mit Lock Screen Clock Styler',
+        ctaGithub: 'GitHub-Repository ↗',
+        ctaSupport: 'Projekt unterstützen',
+        stageLive: 'Interaktive Widget-Vorschau',
+        sceneClear: 'Klar',
+        sceneNight: 'Nacht',
+        sceneRain: 'Regen',
+        sceneSnow: 'Schnee',
+        compareTitle: 'Windows 11-Sperrbildschirm: Vorher & Nachher',
+        compareSubtitle: 'Ziehe den Regler, um den Standard-Sperrbildschirm von Windows 11 mit dem aktiven Lock Screen Video Player zu vergleichen.',
+        modeFull: 'Voll-HUD',
+        modeMinimal: 'Kompaktleiste',
+        stockNote: 'Standard-Sperrbildschirm von Windows 11 — nur statisches Bild',
+        badgeBefore: 'Vorher',
+        badgeAfter: 'Mit Mod',
+        showcaseCaption: 'Echter Windows 11-Sperrbildschirm — Vollbildvideo mit HTC Sense Flip-Clock & 3D-Wetter-HUD',
+        showcaseCaptionMin: 'Minimaler Player-Modus — klares Vollbildvideo mit automatisch ausblendender Leiste unten',
+        f1Title: 'Videoplayer mit Audio & Playlists',
+        f1Desc: 'Spielt .mp4, .webm und .mkv mit Ton direkt in LockApp.exe ab, wechselt Ordner-Playlists automatisch, pausiert beim Entsperren (0 % GPU/CPU) und merkt sich die Videoposition.',
+        f2Title: 'HTC Sense Flip-Clock & Medienleiste',
+        f2Desc: 'Plastische Klappziffern, Datum in Systemsprache, Tastaturlayout- & Caps-Lock-Anzeige, Such- & Lautstärkeregler — plus automatische Kompatibilität mit Lock Screen Clock Styler.',
+        f3Title: '3D-Wetter & Live-Glaseffekte',
+        f3Desc: '3D-Wettersymbole im HTC Sense-Stil, 4-Stunden-Vorhersage, Regenwarnungen, adaptive Tag/Nacht-Glastönung und Live-Animationen (Regentropfen, Blitze, Schnee, Wind, Sterne).',
+        f4Title: 'PC-Telemetrie & flexibles Layout',
+        f4Desc: 'Live-GPU-Last/Temperatur, RAM-Auslastung, Akkustand und Netzwerkstatus. Video, Uhr oder Wetter einzeln umschalten, Ecken tauschen oder Widgets nach oben verschieben.',
+        installTitle: 'Schnelle Einrichtung in 3 Schritten',
+        installSubtitle: 'Keine externen Skripte nötig — Videos in den LockApp.exe-Ordner LocalState legen und PC sperren.',
+        s1Title: 'Über Windhawk installieren',
+        s1Desc: 'Füge Lock Screen Video Player im Windhawk-Katalog hinzu oder kompiliere lock-screen-video-player.wh.cpp.',
+        s2Title: 'Videos in LocalState kopieren',
+        s2Desc: 'Kopiere beliebige .mp4-, .webm- oder .mkv-Dateien in den untenstehenden LocalState-Ordner.',
+        s3Title: 'Win + L drücken',
+        s3Desc: 'Sperre den Bildschirm, um sofort hardwarebeschleunigtes Video, Flip-Clock und 3D-Wetter-HUD zu sehen.',
+        donateTitle: 'Entwicklung unterstützen',
+        donateSubtitle: 'Lock Screen Video Player ist kostenlos und Open Source. Wenn dir ein echter Videoplayer und HTC Sense-Widgets auf dem Sperrbildschirm gefallen, unterstütze gerne künftige Updates.',
+        kofiDesc: 'Internationale Karten, PayPal & Apple/Google Pay',
+        bankaDesc: 'RUB-Überweisungen (russische Karten & SBP)',
+        cryptoTitle: 'Direkte Krypto-Überweisung',
+        cryptoNote: '⚠ Bitte vor dem Senden genaues Netzwerk prüfen',
+        copyBtn: 'Kopieren',
+        copiedBtn: 'Kopiert',
+        toastMsg: 'In die Zwischenablage kopiert',
+        feedbackTitle: 'Feedback & Fehlerberichte',
+        feedbackSubtitle: 'Einen Fehler auf deinem Windows-Build gefunden oder eine Idee? Hänge LocalState\\Logs\\lsvp_debug.log an oder schreibe direkt unten.',
+        tallyFallbackText: 'Formular durch Browser-Erweiterung blockiert?',
+        tallyFallbackLink: 'In neuem Tab öffnen ↗',
+        footerBuiltBy: 'Erstellt von',
+        footerSource: 'Quellcode auf GitHub'
+      },
+      fr: {
+        metaTitle: 'Lock Screen Video Player — Mod Windhawk pour Windows 11',
+        metaDesc: 'Lecteur vidéo 60 FPS accéléré par matériel avec audio, horloge à volets HTC Sense, compatibilité Lock Screen Clock Styler et HUD météo 3D pour l’écran de verrouillage Windows 11.',
+        navPreview: 'Aperçu',
+        navFeatures: 'Fonctions',
+        navInstall: 'Installation',
+        navDonate: 'Soutenir',
+        navFeedback: 'Retours',
+        heroBadge: 'Mod Windhawk • Windows 11',
+        heroTitle: 'Lecteur vidéo complet et widgets HTC Sense sur votre écran de verrouillage',
+        heroDesc: 'Lisez vos vidéos MP4, WebM et MKV avec audio et listes de dossiers sur l’écran de verrouillage de Windows 11 — avec une horloge à volets HTC Sense, des contrôles média et un HUD météo 3D & télémétrie PC.',
+        pillFps: '60 FPS matériel',
+        pillIdle: '0 % GPU après déverrouillage',
+        pillStandalone: 'C++ / WinRT autonome',
+        pillCompat: 'Compatible Lock Screen Clock Styler',
+        ctaGithub: 'Dépôt GitHub ↗',
+        ctaSupport: 'Soutenir le projet',
+        stageLive: 'Aperçu interactif des widgets',
+        sceneClear: 'Dégagé',
+        sceneNight: 'Nuit',
+        sceneRain: 'Pluie',
+        sceneSnow: 'Neige',
+        compareTitle: 'Écran de verrouillage Windows 11 : Avant & Après',
+        compareSubtitle: 'Faites glisser le curseur pour comparer l’écran de verrouillage standard de Windows 11 avec Lock Screen Video Player actif.',
+        modeFull: 'HUD complet',
+        modeMinimal: 'Barre minimale',
+        stockNote: 'Écran de verrouillage Windows 11 d’origine — image fixe uniquement',
+        badgeBefore: 'Avant',
+        badgeAfter: 'Avec le mod',
+        showcaseCaption: 'Capture réelle de l’écran de verrouillage Windows 11 — vidéo plein écran avec horloge HTC Sense et HUD météo 3D',
+        showcaseCaptionMin: 'Mode barre minimale — vidéo plein écran épurée avec capsule inférieure masquable',
+        f1Title: 'Lecteur vidéo avec audio et playlists',
+        f1Desc: 'Lit les fichiers .mp4, .webm et .mkv avec audio dans LockApp.exe, enchaîne les dossiers, met en pause au déverrouillage (0 % GPU/CPU) et mémorise la position de chaque vidéo.',
+        f2Title: 'Horloge HTC Sense et barre multimédia',
+        f2Desc: 'Chiffres à volets en relief, date locale, indicateurs de clavier et Verr. Maj., barre de lecture et volume — avec compatibilité automatique avec Lock Screen Clock Styler.',
+        f3Title: 'Météo 3D et effets en direct sur verre',
+        f3Desc: 'Icônes météo 3D HTC Sense, prévisions sur 4 heures, alertes pluie, teinte adaptative jour/nuit et animations en direct (gouttes de pluie, éclairs, neige, vent, étoiles).',
+        f4Title: 'Télémétrie PC et disposition flexible',
+        f4Desc: 'Charge/température GPU, RAM utilisée, batterie et état réseau en direct. Activez séparément vidéo, horloge ou météo, inversez les coins ou placez les widgets en haut.',
+        installTitle: 'Installation rapide en 3 étapes',
+        installSubtitle: 'Aucun script externe requis — déposez vos vidéos dans LocalState de LockApp.exe et verrouillez votre PC.',
+        s1Title: 'Installer via Windhawk',
+        s1Desc: 'Ajoutez Lock Screen Video Player depuis le catalogue Windhawk ou compilez lock-screen-video-player.wh.cpp.',
+        s2Title: 'Déposer les vidéos dans LocalState',
+        s2Desc: 'Copiez vos fichiers .mp4, .webm ou .mkv dans le dossier LocalState ci-dessous pour une lecture automatique.',
+        s3Title: 'Appuyer sur Win + L',
+        s3Desc: 'Verrouillez votre écran pour profiter aussitôt de la vidéo fluide, de l’horloge à volets et du HUD météo 3D.',
+        donateTitle: 'Soutenir le développement',
+        donateSubtitle: 'Lock Screen Video Player est gratuit et open source. Si vous appréciez avoir un vrai lecteur vidéo et des widgets HTC Sense sur votre écran de verrouillage, vous pouvez soutenir les mises à jour ci-dessous.',
+        kofiDesc: 'Cartes internationales, PayPal et Apple/Google Pay',
+        bankaDesc: 'Virements en RUB (cartes russes et SBP)',
+        cryptoTitle: 'Transfert crypto direct',
+        cryptoNote: '⚠ Vérifiez bien le réseau exact avant l’envoi',
+        copyBtn: 'Copier',
+        copiedBtn: 'Copié',
+        toastMsg: 'Copié dans le presse-papiers',
+        feedbackTitle: 'Retours et rapports de bugs',
+        feedbackSubtitle: 'Un bug sur votre version de Windows ou une suggestion ? Joignez LocalState\\Logs\\lsvp_debug.log ou écrivez-nous ci-dessous.',
+        tallyFallbackText: 'Formulaire bloqué par une extension ?',
+        tallyFallbackLink: 'Ouvrir dans un nouvel onglet ↗',
+        footerBuiltBy: 'Créé par',
+        footerSource: 'Code source sur GitHub'
+      },
+      it: {
+        metaTitle: 'Lock Screen Video Player — Mod Windhawk per Windows 11',
+        metaDesc: 'Lettore video 60 FPS con accelerazione hardware, audio, orologio a palette HTC Sense, compatibilità Lock Screen Clock Styler e HUD meteo 3D per la schermata di blocco di Windows 11.',
+        navPreview: 'Anteprima',
+        navFeatures: 'Funzioni',
+        navInstall: 'Installazione',
+        navDonate: 'Supporta',
+        navFeedback: 'Feedback',
+        heroBadge: 'Mod Windhawk • Windows 11',
+        heroTitle: 'Lettore video completo e widget HTC Sense sulla schermata di blocco',
+        heroDesc: 'Riproduci video MP4, WebM e MKV con audio e playlist di cartelle direttamente sulla schermata di blocco di Windows 11 — con orologio a palette HTC Sense, controlli multimediali e HUD 3D di meteo e telemetria PC.',
+        pillFps: '60 FPS hardware',
+        pillIdle: '0% GPU allo sblocco',
+        pillStandalone: 'C++ / WinRT autonomo',
+        pillCompat: 'Compatibile con Lock Screen Clock Styler',
+        ctaGithub: 'Repository GitHub ↗',
+        ctaSupport: 'Supporta il progetto',
+        stageLive: 'Anteprima interattiva dei widget',
+        sceneClear: 'Sereno',
+        sceneNight: 'Notte',
+        sceneRain: 'Pioggia',
+        sceneSnow: 'Neve',
+        compareTitle: 'Schermata di blocco Windows 11: Prima e Dopo',
+        compareSubtitle: 'Trascina il cursore per confrontare la schermata di blocco originale di Windows 11 con Lock Screen Video Player attivo.',
+        modeFull: 'HUD completo',
+        modeMinimal: 'Barra minima',
+        stockNote: 'Schermata di blocco originale di Windows 11 — solo sfondo statico',
+        badgeBefore: 'Prima',
+        badgeAfter: 'Con la mod',
+        showcaseCaption: 'Cattura reale della schermata di blocco di Windows 11 — video a schermo intero con orologio HTC Sense e HUD meteo 3D',
+        showcaseCaptionMin: 'Modalità Barra Minima — video pulito a schermo intero con capsula inferiore a scomparsa',
+        f1Title: 'Lettore video con audio e playlist',
+        f1Desc: 'Riproduce file .mp4, .webm e .mkv con audio dentro LockApp.exe, avanza automaticamente nella cartella, si mette in pausa allo sblocco (0% GPU/CPU) e ricorda la posizione di ogni video.',
+        f2Title: 'Orologio a palette HTC Sense e barra media',
+        f2Desc: 'Cifre a palette volumetriche, data nella lingua di sistema, indicatori di tastiera e Blocco Maiuscole, barra di avanzamento e volume — più compatibilità automatica con Lock Screen Clock Styler.',
+        f3Title: 'Meteo 3D ed effetti live sul vetro',
+        f3Desc: 'Icone meteo 3D HTC Sense, previsioni a 4 ore, avvisi pioggia, tinta adattiva giorno/notte e animazioni live sul vetro (gocce di pioggia, fulmini, neve, vento, stelle).',
+        f4Title: 'Telemetria PC e layout flessibile',
+        f4Desc: 'Carico e temperatura GPU, uso RAM, batteria e stato di rete in tempo reale. Attiva separatamente video, orologio o meteo, scambia gli angoli o sposta i widget in alto.',
+        installTitle: 'Installazione rapida in 3 passaggi',
+        installSubtitle: 'Nessuno script esterno richiesto — copia i tuoi video nella cartella LocalState di LockApp.exe e blocca il PC.',
+        s1Title: 'Installa tramite Windhawk',
+        s1Desc: 'Aggiungi Lock Screen Video Player dal catalogo di Windhawk oppure compila lock-screen-video-player.wh.cpp.',
+        s2Title: 'Copia i video in LocalState',
+        s2Desc: 'Copia i file .mp4, .webm o .mkv nella cartella LocalState qui sotto per la riproduzione automatica.',
+        s3Title: 'Premi Win + L',
+        s3Desc: 'Blocca lo schermo per vedere subito il video fluido, l’orologio a palette e l’HUD meteo 3D.',
+        donateTitle: 'Supporta lo sviluppo',
+        donateSubtitle: 'Lock Screen Video Player è gratuito e open source. Se apprezzi avere un vero lettore video e i widget HTC Sense sulla schermata di blocco, puoi supportare i prossimi aggiornamenti qui sotto.',
+        kofiDesc: 'Carte internazionali, PayPal e Apple / Google Pay',
+        bankaDesc: 'Trasferimenti in RUB (carte russe e SBP)',
+        cryptoTitle: 'Trasferimento crypto diretto',
+        cryptoNote: '⚠ Verifica esattamente la rete prima di inviare',
+        copyBtn: 'Copia',
+        copiedBtn: 'Copiato',
+        toastMsg: 'Copiato negli appunti',
+        feedbackTitle: 'Feedback e segnalazione bug',
+        feedbackSubtitle: 'Hai trovato un bug sulla tua build di Windows o hai un’idea? Allega LocalState\\Logs\\lsvp_debug.log o scrivici qui sotto.',
+        tallyFallbackText: 'Modulo bloccato da un’estensione del browser?',
+        tallyFallbackLink: 'Apri in una nuova scheda ↗',
+        footerBuiltBy: 'Creato da',
+        footerSource: 'Codice sorgente su GitHub'
+      },
+      zh: {
+        metaTitle: 'Lock Screen Video Player — 适用于 Windows 11 的 Windhawk 模组',
+        metaDesc: '支持硬件加速 60 FPS 视频壁纸、音频播放、HTC Sense 翻页时钟、兼容 Lock Screen Clock Styler 及 3D 天气/系统遥测 HUD 的 Windows 11 锁屏播放器。',
+        navPreview: '预览',
+        navFeatures: '功能',
+        navInstall: '安装',
+        navDonate: '支持',
+        navFeedback: '反馈',
+        heroBadge: 'Windhawk 模组 • Windows 11',
+        heroTitle: '锁屏全功能视频播放器与 HTC Sense 桌面组件',
+        heroDesc: '直接在 Windows 11 锁屏界面播放带声音的 MP4、WebM 和 MKV 视频及文件夹播放列表 — 搭配立体 HTC Sense 翻页时钟、交互式媒体控制条以及实时 3D 天气与系统遥测 HUD。',
+        pillFps: '60 FPS 硬件解码',
+        pillIdle: '解锁后 0% GPU 占用',
+        pillStandalone: '独立 C++ / WinRT 实现',
+        pillCompat: '兼容 Lock Screen Clock Styler',
+        ctaGithub: 'GitHub 仓库 ↗',
+        ctaSupport: '支持项目开发',
+        stageLive: '交互式组件预览',
+        sceneClear: '晴朗',
+        sceneNight: '夜间',
+        sceneRain: '下雨',
+        sceneSnow: '下雪',
+        compareTitle: 'Windows 11 锁屏：使用前后对比',
+        compareSubtitle: '拖动滑块，对比 Windows 11 原生锁屏与运行 Lock Screen Video Player 后的实际效果。',
+        modeFull: '完整 HUD',
+        modeMinimal: '极简控制条',
+        stockNote: 'Windows 11 原生锁屏 — 仅支持静态壁纸',
+        badgeBefore: '使用前',
+        badgeAfter: '启用模组',
+        showcaseCaption: 'Windows 11 锁屏实机截图 — 全屏视频播放搭配 HTC Sense 翻页时钟与 3D 天气 HUD',
+        showcaseCaptionMin: '极简控制条模式 — 纯净全屏视频与可自动隐藏的底部胶囊控制栏',
+        f1Title: '带音频与播放列表的视频播放器',
+        f1Desc: '在 LockApp.exe 内直接流畅播放带声音的 .mp4、.webm 和 .mkv 视频，自动轮播文件夹列表，解锁即暂停（0% 桌面 GPU/CPU 占用），并记住每个视频的播放进度。',
+        f2Title: 'HTC Sense 翻页时钟与媒体控制栏',
+        f2Desc: '立体翻页数字、本地化日期、输入法与大小写锁定指示、可点击进度条与音量滑块 — 并与热门模组 Lock Screen Clock Styler 无缝自动兼容。',
+        f3Title: '3D 天气与玻璃实时动态特效',
+        f3Desc: '3D HTC Sense 天气图标、未来 4 小时预报、降水提醒、昼夜自适应毛玻璃色调，以及玻璃表面的实时天气动画（雨滴、闪电、雪花、微风、星空）。',
+        f4Title: 'PC 遥测监控与灵活布局',
+        f4Desc: '实时显示 GPU 负载与温度、内存占用、电池状态及网络状态。可独立开关视频、时钟或天气 HUD，自由互换左右角落或将组件移至顶部。',
+        installTitle: '3 步快速安装',
+        installSubtitle: '无需任何外部脚本 — 只需将视频放入 LockApp.exe 的 LocalState 文件夹并锁屏即可。',
+        s1Title: '通过 Windhawk 安装',
+        s1Desc: '在 Windhawk 模组目录中搜索添加 Lock Screen Video Player，或手动编译 lock-screen-video-player.wh.cpp。',
+        s2Title: '将视频放入 LocalState',
+        s2Desc: '将 .mp4、.webm 或 .mkv 文件复制到下方的 LocalState 文件夹，系统将自动识别播放列表。',
+        s3Title: '按下 Win + L',
+        s3Desc: '锁定屏幕，立即体验硬件加速全屏视频、翻页时钟与 3D 天气 HUD。',
+        donateTitle: '支持开发',
+        donateSubtitle: 'Lock Screen Video Player 完全免费且开源。如果你喜欢在锁屏上拥有真正的视频播放器与 HTC Sense 组件，欢迎在下方支持后续更新。',
+        kofiDesc: '国际信用卡、PayPal 及 Apple / Google Pay',
+        bankaDesc: '卢布转账（俄罗斯银行卡与 SBP）',
+        cryptoTitle: '加密货币直接转账',
+        cryptoNote: '⚠ 转账前请务必核对所选网络',
+        copyBtn: '复制',
+        copiedBtn: '已复制',
+        toastMsg: '已复制到剪贴板',
+        feedbackTitle: '反馈与 Bug 报告',
+        feedbackSubtitle: '在你的 Windows 版本上遇到了问题或有新功能建议？请附上 LocalState\\Logs\\lsvp_debug.log 或通过下方表单留言。',
+        tallyFallbackText: '表单被浏览器扩展拦截？',
+        tallyFallbackLink: '在新标签页中打开 ↗',
+        footerBuiltBy: '开发者：',
+        footerSource: 'GitHub 源代码'
       }
     };
 
     let currentLang = 'en';
 
-    function applyLanguage(lang) {
+    function detectInitialLanguage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
+      } catch (_) {}
+      const navLangs = navigator.languages && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || 'en'];
+      for (const l of navLangs) {
+        const base = String(l).toLowerCase().split('-')[0];
+        if (SUPPORTED_LANGS.includes(base)) return base;
+      }
+      return 'en';
+    }
+
+    function applyLanguage(lang, persist = true) {
+      if (!SUPPORTED_LANGS.includes(lang)) lang = 'en';
       currentLang = lang;
       document.documentElement.lang = lang;
+
+      if (persist) {
+        try { localStorage.setItem(STORAGE_KEY, lang); } catch (_) {}
+      }
+
       const dict = i18n[lang];
+      document.title = dict.metaTitle;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', dict.metaDesc);
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      if (ogTitle) ogTitle.setAttribute('content', dict.metaTitle);
+      const ogDesc = document.querySelector('meta[property="og:description"]');
+      if (ogDesc) ogDesc.setAttribute('content', dict.metaDesc);
 
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
         if (dict[key]) el.textContent = dict[key];
       });
 
-      document.querySelectorAll('.lang-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.lang === lang);
-      });
+      const select = document.getElementById('langSelect');
+      if (select && select.value !== lang) select.value = lang;
 
       document.getElementById('hudLangBadge').textContent = lang.toUpperCase();
       updateClock();
       setWeatherScene(activeScene);
     }
 
-    document.querySelectorAll('.lang-btn').forEach((btn) => {
-      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
-    });
+    const langSelectEl = document.getElementById('langSelect');
+    if (langSelectEl) {
+      langSelectEl.addEventListener('change', (e) => applyLanguage(e.target.value, true));
+    }
 
     // Live HTC Flip Clock + Stock Clock Sync
     function pad(n) { return String(n).padStart(2, '0'); }
@@ -1776,7 +2214,17 @@
       setTile('m1', 2, mm[0]);
       setTile('m2', 3, mm[1]);
 
-      const locale = currentLang === 'ru' ? 'ru-RU' : 'en-US';
+      const localeMap = {
+        en: 'en-US',
+        es: 'es-ES',
+        pt: 'pt-BR',
+        ru: 'ru-RU',
+        de: 'de-DE',
+        fr: 'fr-FR',
+        it: 'it-IT',
+        zh: 'zh-CN'
+      };
+      const locale = localeMap[currentLang] || 'en-US';
       const weekday = now.toLocaleDateString(locale, { weekday: 'long' });
       const monthDay = now.toLocaleDateString(locale, { month: 'short', day: 'numeric' });
       document.getElementById('hudDate').textContent = `${weekday}  •  ${monthDay}`.toUpperCase();
@@ -1852,10 +2300,38 @@
     // Interactive 3D Weather Glass Effects Preview
     let activeScene = 'clear';
     const sceneConfigs = {
-      clear: { icon: '☀️', temp: '18°', en: ['Clear', 'Feels like 15° • Wind 15 km/h'], ru: ['Ясно', 'Ощущается 15° • Ветер 15 км/ч'] },
-      night: { icon: '🌙', temp: '11°', en: ['Clear Night', 'Feels like 9° • Calm 6 km/h'], ru: ['Ясная ночь', 'Ощущается 9° • Штиль 6 км/ч'] },
-      rain:  { icon: '🌧️', temp: '12°', en: ['Rain', 'Rain expected • Wind 21 km/h'], ru: ['Дождь', 'Ожидается дождь • Ветер 21 км/ч'] },
-      snow:  { icon: '❄️', temp: '-2°', en: ['Snowfall', 'Feels like -6° • Wind 11 km/h'], ru: ['Снег', 'Ощущается -6° • Ветер 11 км/ч'] }
+      clear: { icon: '☀️', temp: '18°', en: ['Clear', 'Feels like 15° • Wind 15 km/h'],
+        es: ['Despejado', 'Sensación 15° • Viento 15 km/h'],
+        pt: ['Céu limpo', 'Sensação 15° • Vento 15 km/h'],
+        ru: ['Ясно', 'Ощущается 15° • Ветер 15 км/ч'],
+        de: ['Klar', 'Gefühlt 15° • Wind 15 km/h'],
+        fr: ['Dégagé', 'Ressenti 15° • Vent 15 km/h'],
+        it: ['Sereno', 'Percepiti 15° • Vento 15 km/h'],
+        zh: ['晴朗', '体感 15° • 风速 15 km/h'] },
+      night: { icon: '🌙', temp: '11°', en: ['Clear Night', 'Feels like 9° • Calm 6 km/h'],
+        es: ['Noche despejada', 'Sensación 9° • Calma 6 km/h'],
+        pt: ['Noite limpa', 'Sensação 9° • Calmo 6 km/h'],
+        ru: ['Ясная ночь', 'Ощущается 9° • Штиль 6 км/ч'],
+        de: ['Klare Nacht', 'Gefühlt 9° • Ruhig 6 km/h'],
+        fr: ['Nuit claire', 'Ressenti 9° • Calme 6 km/h'],
+        it: ['Notte serena', 'Percepiti 9° • Calmo 6 km/h'],
+        zh: ['晴夜', '体感 9° • 微风 6 km/h'] },
+      rain:  { icon: '🌧️', temp: '12°', en: ['Rain', 'Rain expected • Wind 21 km/h'],
+        es: ['Lluvia', 'Lluvia prevista • Viento 21 km/h'],
+        pt: ['Chuva', 'Chuva prevista • Vento 21 km/h'],
+        ru: ['Дождь', 'Ожидается дождь • Ветер 21 км/ч'],
+        de: ['Regen', 'Regen erwartet • Wind 21 km/h'],
+        fr: ['Pluie', 'Pluie prévue • Vent 21 km/h'],
+        it: ['Pioggia', 'Pioggia prevista • Vento 21 km/h'],
+        zh: ['小雨', '预计有雨 • 风速 21 km/h'] },
+      snow:  { icon: '❄️', temp: '-2°', en: ['Snowfall', 'Feels like -6° • Wind 11 km/h'],
+        es: ['Nieve', 'Sensación -6° • Viento 11 km/h'],
+        pt: ['Neve', 'Sensação -6° • Vento 11 km/h'],
+        ru: ['Снег', 'Ощущается -6° • Ветер 11 км/ч'],
+        de: ['Schneefall', 'Gefühlt -6° • Wind 11 km/h'],
+        fr: ['Chute de neige', 'Ressenti -6° • Vent 11 km/h'],
+        it: ['Nevicata', 'Percepiti -6° • Vento 11 km/h'],
+        zh: ['降雪', '体感 -6° • 风速 11 km/h'], ru: ['Снег', 'Ощущается -6° • Ветер 11 км/ч'] }
     };
 
     function setWeatherScene(scene) {
@@ -1863,7 +2339,7 @@
       const card = document.getElementById('weatherCard');
       const fx = document.getElementById('weatherFxLayer');
       const cfg = sceneConfigs[scene];
-      const txt = cfg[currentLang];
+      const txt = cfg[currentLang] || cfg.en;
 
       card.classList.remove('scene-night', 'scene-rain', 'scene-snow');
       if (scene !== 'clear') card.classList.add('scene-' + scene);
@@ -1911,7 +2387,7 @@
     document.querySelectorAll('.scene-btn').forEach((btn) => {
       btn.addEventListener('click', () => setWeatherScene(btn.dataset.scene));
     });
-    setWeatherScene('clear');
+    applyLanguage(detectInitialLanguage(), false);
 
     // Before / After Comparison Slider
     const compareSlider = document.getElementById('compareSlider');
