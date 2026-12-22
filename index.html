@@ -4,40 +4,35 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lock Screen Video Player — Windhawk Mod for Windows 11</title>
-  <meta name="description" content="Play MP4, WebM, and MKV videos with audio, playlists, HTC Sense Flip Clock, media controls, and 3D Weather & System HUD right on your Windows 11 Lock Screen." />
+  <meta name="description" content="Play MP4, WebM, and MKV videos with audio, folder playlists, HTC Sense Flip Clock, media controls, and 3D Weather & System Telemetry HUD on your Windows 11 Lock Screen." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script async src="https://tally.so/widgets/embed.js"></script>
   <style>
     :root {
-      --bg-base: #07090f;
-      --glass-bg: rgba(17, 22, 36, 0.58);
-      --glass-bg-hover: rgba(24, 31, 50, 0.72);
+      --bg-base: #05070d;
+      --bg-elevated: rgba(14, 19, 32, 0.68);
+      --glass-bg: rgba(16, 22, 37, 0.62);
+      --glass-bg-hover: rgba(23, 32, 52, 0.78);
       --glass-border: rgba(255, 255, 255, 0.11);
-      --glass-border-strong: rgba(255, 255, 255, 0.22);
-      --text-primary: #f3f6fc;
-      --text-secondary: #9aa7c0;
-      --text-muted: #687590;
+      --glass-border-strong: rgba(255, 255, 255, 0.24);
+      --text-primary: #f4f7fd;
+      --text-secondary: #a1b0ca;
+      --text-muted: #6c7a96;
       --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.28);
-      --accent-2: #818cf8;
+      --accent-2: #6366f1;
+      --accent-glow: rgba(56, 189, 248, 0.26);
       --success: #34d399;
       --warn: #fbbf24;
-      --radius-lg: 20px;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
       --radius-md: 14px;
       --radius-sm: 10px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -46,57 +41,19 @@
       line-height: 1.6;
       min-height: 100vh;
       overflow-x: hidden;
-      position: relative;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Ambient animated background */
+    /* Subtle Frutiger-Aero / Aero-Dark Atmospheric Backdrop */
     .ambient-bg {
       position: fixed;
       inset: 0;
       z-index: -2;
-      overflow: hidden;
-      background: radial-gradient(circle at 20% 20%, #0f1b38 0%, #07090f 65%);
-    }
-
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(95px);
-      opacity: 0.45;
-      animation: drift 18s ease-in-out infinite alternate;
-      will-change: transform;
-    }
-
-    .orb-1 {
-      width: 520px;
-      height: 520px;
-      background: #0284c7;
-      top: -120px;
-      left: -80px;
-    }
-
-    .orb-2 {
-      width: 460px;
-      height: 460px;
-      background: #4f46e5;
-      bottom: -100px;
-      right: -60px;
-      animation-delay: -6s;
-    }
-
-    .orb-3 {
-      width: 340px;
-      height: 340px;
-      background: #0d9488;
-      top: 42%;
-      left: 55%;
-      animation-delay: -12s;
-    }
-
-    @keyframes drift {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(45px, -35px) scale(1.08); }
-      100% { transform: translate(-30px, 40px) scale(0.95); }
+      background:
+        radial-gradient(1200px 640px at 15% -10%, rgba(14, 165, 233, 0.22), transparent 60%),
+        radial-gradient(900px 620px at 90% 15%, rgba(99, 102, 241, 0.18), transparent 55%),
+        radial-gradient(800px 520px at 50% 100%, rgba(20, 184, 166, 0.12), transparent 60%),
+        #05070d;
     }
 
     .grid-overlay {
@@ -104,61 +61,70 @@
       inset: 0;
       z-index: -1;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at 50% 25%, black 25%, transparent 82%);
       pointer-events: none;
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 24px 20px 64px;
+      padding: 20px 22px 72px;
     }
 
-    /* Top HUD bar */
+    /* Sticky Glass Navigation */
     .topbar {
+      position: sticky;
+      top: 14px;
+      z-index: 50;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 18px;
-      margin-bottom: 32px;
-      background: var(--glass-bg);
+      gap: 14px;
+      padding: 10px 16px 10px 20px;
+      margin-bottom: 28px;
+      background: rgba(11, 15, 26, 0.72);
       border: 1px solid var(--glass-border);
       border-radius: 999px;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      letter-spacing: -0.01em;
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      text-decoration: none;
     }
 
-    .brand-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(99, 102, 241, 0.28));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
     }
 
     .nav-link {
       color: var(--text-secondary);
       text-decoration: none;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 500;
       padding: 6px 12px;
       border-radius: 999px;
@@ -167,15 +133,16 @@
 
     .nav-link:hover {
       color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.07);
     }
 
     .lang-toggle {
       display: inline-flex;
-      background: rgba(0, 0, 0, 0.35);
+      background: rgba(0, 0, 0, 0.42);
       border: 1px solid var(--glass-border);
       border-radius: 999px;
-      padding: 2px;
+      padding: 3px;
+      margin-left: 4px;
     }
 
     .lang-btn {
@@ -183,68 +150,102 @@
       background: transparent;
       color: var(--text-secondary);
       font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s;
     }
 
     .lang-btn.active {
-      background: var(--accent);
-      color: #04101d;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #040a14;
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.35);
     }
 
-    /* Glass Card */
+    /* Thick Glass Shell */
     .glass-card {
+      position: relative;
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
-      border-radius: var(--radius-lg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+      border-radius: var(--radius-xl);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
-    /* Hero + Authentic HTC Sense Flip-Clock on the Left */
+    /* Hero Section */
     .hero {
-      padding: 40px 36px;
-      margin-bottom: 24px;
+      padding: 38px 36px;
+      margin-bottom: 28px;
       display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 32px;
+      grid-template-columns: 1.02fr 1.08fr;
+      gap: 34px;
       align-items: center;
+      overflow: hidden;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.75rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      padding: 5px 12px;
+      background: rgba(56, 189, 248, 0.11);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 5px 13px;
       border-radius: 999px;
       margin-bottom: 16px;
     }
 
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
+    }
+
     h1 {
-      font-size: clamp(1.85rem, 3.5vw, 2.55rem);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
+      font-size: clamp(2rem, 3.6vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
       margin-bottom: 14px;
+      background: linear-gradient(180deg, #ffffff 0%, #c8d6ef 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .hero-desc {
       color: var(--text-secondary);
-      font-size: 1rem;
-      margin-bottom: 26px;
+      font-size: 0.99rem;
+      margin-bottom: 22px;
       max-width: 52ch;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: #cfe0ff;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 5px 10px;
+      border-radius: 8px;
     }
 
     .cta-row {
@@ -259,29 +260,25 @@
       justify-content: center;
       gap: 8px;
       padding: 12px 20px;
-      border-radius: var(--radius-sm);
+      border-radius: 12px;
       font-family: inherit;
       font-size: 0.92rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-1px);
-    }
+    .btn:hover { transform: translateY(-2px); }
 
     .btn-primary {
       background: linear-gradient(135deg, #38bdf8, #6366f1);
-      color: #050b14;
-      box-shadow: 0 8px 24px var(--accent-glow);
+      color: #040b15;
+      box-shadow: 0 10px 26px var(--accent-glow);
     }
 
-    .btn-primary:hover {
-      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.42);
-    }
+    .btn-primary:hover { box-shadow: 0 14px 32px rgba(56, 189, 248, 0.42); }
 
     .btn-secondary {
       background: rgba(255, 255, 255, 0.06);
@@ -289,38 +286,99 @@
       color: var(--text-primary);
     }
 
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.11);
-    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.12); }
 
-    /* Authentic HTC Sense Thick-Glass Flip-Clock Card (matches LockApp widget) */
-    .htc-clock-card {
+    /* Interactive Dual-Widget Live Stage */
+    .live-stage {
       position: relative;
-      width: 100%;
-      max-width: 392px;
-      margin: 0 auto;
-      padding: 14px 16px 14px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.075);
-      border: 1.5px solid rgba(255, 255, 255, 0.28);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.45),
-        0 18px 40px rgba(0, 0, 0, 0.5);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      border-radius: 20px;
+      padding: 18px;
+      background:
+        linear-gradient(160deg, rgba(16, 28, 48, 0.86), rgba(8, 12, 22, 0.92)),
+        url('preview_1.webp') center/cover no-repeat;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 18px 44px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
       overflow: hidden;
     }
 
-    /* Curved top glossy sheen (matches ApplyThickGlassShell in .wh.cpp) */
+    .stage-label-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .stage-live-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: #a5f3fc;
+      background: rgba(14, 165, 233, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .weather-scene-btns {
+      display: inline-flex;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 2px;
+      border-radius: 999px;
+    }
+
+    .scene-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .scene-btn.active {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    /* Authentic HTC Sense Flip-Clock Widget */
+    .htc-clock-card {
+      position: relative;
+      width: 100%;
+      height: 198px;
+      padding: 13px 15px;
+      border-radius: 17px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.4px solid rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 14px 32px rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
     .htc-clock-card::before {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 98px;
-      border-radius: 17px 17px 46px 46px;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 55%, transparent 100%);
+      inset: 0 0 auto 0;
+      height: 82px;
+      border-radius: 16px 16px 42px 42px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.03) 58%, transparent 100%);
       pointer-events: none;
     }
 
@@ -329,73 +387,91 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       position: relative;
       z-index: 1;
     }
 
     .htc-date {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.88);
     }
 
-    .htc-lang-pill {
-      font-size: 0.66rem;
+    .htc-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .htc-lang-pill,
+    .htc-caps-pill {
+      font-size: 0.64rem;
       font-weight: 700;
       padding: 1px 7px;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.24);
-      color: rgba(255, 255, 255, 0.94);
+      color: rgba(255, 255, 255, 0.95);
+      cursor: pointer;
+      user-select: none;
     }
 
-    /* 4 Individual Flip-Digit Tiles with Side Hinges */
+    .htc-caps-pill.off {
+      opacity: 0.45;
+    }
+
+    .htc-caps-pill.on {
+      background: rgba(251, 191, 36, 0.22);
+      border-color: rgba(251, 191, 36, 0.75);
+      color: #fde68a;
+    }
+
     .htc-digits-row {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       position: relative;
       z-index: 1;
     }
 
     .htc-tile {
       position: relative;
-      width: 58px;
-      height: 80px;
+      width: 54px;
+      height: 74px;
       border-radius: 8px;
-      background: linear-gradient(180deg, rgba(36, 41, 51, 0.94) 0%, rgba(20, 24, 32, 0.96) 50%, rgba(26, 30, 38, 0.94) 100%);
+      background: linear-gradient(180deg, rgba(36, 41, 51, 0.95) 0%, rgba(20, 24, 32, 0.97) 50%, rgba(26, 30, 38, 0.95) 100%);
       border: 1.2px solid rgba(255, 255, 255, 0.26);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Inter', sans-serif;
-      font-size: 3.1rem;
+      font-size: 2.85rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: #f8fafc;
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
       user-select: none;
+      transition: transform 0.2s ease;
     }
 
-    /* Upper half glossy reflection */
+    .htc-tile.flipping {
+      transform: perspective(220px) rotateX(-16deg) scale(0.98);
+    }
+
     .htc-tile::before {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 39px;
+      inset: 0 0 auto 0;
+      height: 36px;
       border-radius: 7px 7px 2px 2px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.02) 100%);
       pointer-events: none;
     }
 
-    /* Center horizontal flip crease */
     .htc-tile::after {
       content: '';
       position: absolute;
@@ -408,14 +484,13 @@
       z-index: 2;
     }
 
-    /* Left & right metallic flip hinges */
     .htc-hinge-l,
     .htc-hinge-r {
       position: absolute;
       top: 50%;
       width: 4px;
-      height: 13px;
-      margin-top: -6.5px;
+      height: 12px;
+      margin-top: -6px;
       border-radius: 1.5px;
       background: #525b6b;
       border: 0.5px solid rgba(255, 255, 255, 0.5);
@@ -426,126 +501,417 @@
     .htc-hinge-r { right: -1px; }
 
     .htc-colon {
-      font-size: 2.7rem;
+      font-size: 2.5rem;
       font-weight: 700;
       color: rgba(255, 255, 255, 0.92);
       line-height: 1;
-      padding: 0 1px 6px;
+      padding: 0 1px 5px;
       animation: blink 1.2s steps(2, start) infinite;
     }
 
-    @keyframes blink {
-      to { opacity: 0.3; }
-    }
+    @keyframes blink { to { opacity: 0.3; } }
 
-    .htc-caption {
-      text-align: center;
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: rgba(255, 255, 255, 0.72);
-      margin-bottom: 9px;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Translucent Media Pill at the bottom */
     .htc-media-pill {
       position: relative;
       z-index: 1;
       border-radius: 10px;
-      padding: 6px 10px;
-      background: rgba(255, 255, 255, 0.055);
+      padding: 7px 10px;
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
     .htc-media-title {
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 8px;
       font-size: 0.72rem;
-      color: rgba(248, 250, 252, 0.9);
+      color: rgba(248, 250, 252, 0.92);
+      margin-bottom: 6px;
+    }
+
+    .htc-track-name {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-bottom: 5px;
+    }
+
+    .htc-track-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.67rem;
+      color: rgba(226, 232, 240, 0.75);
+      flex-shrink: 0;
     }
 
     .htc-media-controls {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 10px;
     }
 
-    .htc-seek-track {
+    .htc-seek-range {
       flex: 1;
-      height: 2.5px;
-      border-radius: 2px;
-      background: rgba(255, 255, 255, 0.2);
-      overflow: hidden;
-    }
-
-    .htc-seek-fill {
-      width: 38%;
-      height: 100%;
-      background: rgba(56, 189, 248, 0.75);
+      accent-color: #38bdf8;
+      height: 4px;
+      cursor: pointer;
     }
 
     .htc-btns-cluster {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
+    }
+
+    .ctrl-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      width: 24px;
+      height: 22px;
+      border-radius: 6px;
       font-size: 0.72rem;
-      color: rgba(255, 255, 255, 0.78);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.15s;
     }
 
-    .htc-vol-track {
+    .ctrl-btn:hover { background: rgba(56, 189, 248, 0.28); }
+
+    .htc-vol-range {
+      width: 48px;
+      accent-color: #ffffff;
+      height: 4px;
+      cursor: pointer;
+    }
+
+    /* Authentic 3D Weather & System Telemetry Widget */
+    .htc-weather-card {
       position: relative;
-      width: 42px;
-      height: 2.5px;
-      border-radius: 2px;
-      background: rgba(255, 255, 255, 0.24);
-    }
-
-    .htc-vol-fill {
-      width: 70%;
-      height: 100%;
-      background: rgba(255, 255, 255, 0.75);
-    }
-
-    .htc-vol-thumb {
-      position: absolute;
-      top: 50%;
-      left: 70%;
-      width: 9px;
-      height: 9px;
-      margin: -4.5px 0 0 -4.5px;
-      border-radius: 50%;
-      background: #ffffff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
-    }
-
-    /* Full-width Lock Screen Screenshot Showcase */
-    .showcase-card {
-      padding: 14px;
-      margin-bottom: 28px;
+      width: 100%;
+      height: 198px;
+      padding: 13px 15px;
+      border-radius: 17px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.4px solid rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 14px 32px rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.35s ease;
     }
 
-    .showcase-frame {
+    .htc-weather-card.scene-night { background: rgba(9, 13, 30, 0.72); }
+    .htc-weather-card.scene-rain { background: rgba(15, 34, 62, 0.52); }
+    .htc-weather-card.scene-snow { background: rgba(34, 54, 78, 0.46); }
+
+    .weather-fx-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .rain-drop {
+      position: absolute;
+      width: 2px;
+      height: 14px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, transparent, rgba(186, 230, 253, 0.72));
+      animation: fall linear infinite;
+    }
+
+    .snow-flake {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-20px); opacity: 0; }
+      15% { opacity: 1; }
+      90% { opacity: 0.9; }
+      100% { transform: translateY(180px); opacity: 0; }
+    }
+
+    .night-star {
+      position: absolute;
+      width: 2.5px;
+      height: 2.5px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      box-shadow: 0 0 6px rgba(186, 230, 253, 0.85);
+      animation: twinkle 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.2; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1.25); }
+    }
+
+    .weather-main {
       position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .weather-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .weather-3d-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.7rem;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.22), rgba(0, 0, 0, 0.25));
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .weather-temp {
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .weather-loc {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .weather-sub {
+      font-size: 0.71rem;
+      color: rgba(226, 232, 240, 0.75);
+    }
+
+    .forecast-strip {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+
+    .forecast-cell {
+      text-align: center;
+      padding: 6px 4px;
+      border-radius: 9px;
+      background: rgba(12, 16, 26, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.7rem;
+    }
+
+    .forecast-cell span {
+      display: block;
+      color: rgba(226, 232, 240, 0.72);
+      font-size: 0.65rem;
+    }
+
+    .telemetry-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tele-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.67rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(10, 14, 24, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tele-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    /* Before / After Interactive Showcase */
+    .showcase-card {
+      padding: 24px;
+      margin-bottom: 28px;
+    }
+
+    .showcase-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .showcase-head h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .showcase-head p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .compare-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
       border-radius: var(--radius-md);
       overflow: hidden;
       border: 1px solid var(--glass-border-strong);
-      background: #0a0e18;
+      background: #080c16;
+      user-select: none;
+      touch-action: pan-y;
     }
 
-    .showcase-frame img {
-      display: block;
+    .compare-after-img {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      height: auto;
+      height: 100%;
       object-fit: cover;
+      display: block;
+    }
+
+    .compare-before {
+      position: absolute;
+      inset: 0;
+      width: 50%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 75% 25%, #2563eb 0%, transparent 45%),
+        radial-gradient(circle at 20% 80%, #1d4ed8 0%, transparent 50%),
+        linear-gradient(135deg, #0b1936 0%, #172e63 50%, #0a142c 100%);
+    }
+
+    .compare-before-inner {
+      position: absolute;
+      inset: 0;
+      width: 100vw;
+      max-width: 1072px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 8%;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .win11-stock-date {
+      font-size: clamp(0.8rem, 1.4vw, 1.05rem);
+      font-weight: 600;
+      opacity: 0.9;
+      margin-bottom: 2px;
+    }
+
+    .win11-stock-time {
+      font-size: clamp(2.6rem, 6vw, 4.6rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .win11-stock-note {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.8);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(10, 15, 28, 0.9);
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .compare-badge {
+      position: absolute;
+      top: 12px;
+      z-index: 3;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(7, 10, 18, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .compare-badge.left { left: 12px; color: #cbd5e1; }
+    .compare-badge.right { right: 12px; color: #7dd3fc; }
+
+    .compare-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 6;
     }
 
     .showcase-caption {
@@ -553,8 +919,8 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
-      padding: 12px 6px 2px;
+      gap: 10px;
+      padding: 14px 2px 0;
       font-size: 0.84rem;
       color: var(--text-secondary);
     }
@@ -565,7 +931,7 @@
       color: var(--accent);
     }
 
-    /* Features Grid (2x2) */
+    /* Features Grid */
     .features-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -574,33 +940,40 @@
     }
 
     .feature-item {
-      padding: 22px;
-      transition: background 0.2s, border-color 0.2s;
+      padding: 24px;
+      transition: transform 0.18s ease, background 0.2s, border-color 0.2s;
     }
 
     .feature-item:hover {
+      transform: translateY(-2px);
       background: var(--glass-bg-hover);
       border-color: var(--glass-border-strong);
     }
 
-    .feature-icon {
-      font-size: 1.35rem;
-      margin-bottom: 10px;
-      display: inline-block;
+    .feature-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--accent);
     }
 
     .feature-item h3 {
-      font-size: 1.02rem;
-      font-weight: 600;
+      font-size: 1.04rem;
+      font-weight: 700;
       margin-bottom: 6px;
     }
 
     .feature-item p {
-      font-size: 0.89rem;
+      font-size: 0.9rem;
       color: var(--text-secondary);
     }
 
-    /* Section wrapper */
+    /* Quick Setup Steps */
     .section-card {
       padding: 32px;
       margin-bottom: 28px;
@@ -622,7 +995,61 @@
       font-size: 0.94rem;
     }
 
-    /* Fiat / Quick Donate Buttons */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .step-card {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: rgba(8, 12, 22, 0.55);
+      border: 1px solid var(--glass-border);
+    }
+
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .step-card h3 {
+      font-size: 0.96rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .path-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(6, 9, 17, 0.78);
+      border: 1px solid var(--glass-border);
+    }
+
+    .path-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: #bae6fd;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      user-select: all;
+    }
+
+    /* Donate Platforms & Crypto Wallets */
     .donate-platforms {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -645,29 +1072,15 @@
     }
 
     .platform-card:hover {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.09);
       border-color: var(--accent);
       transform: translateY(-2px);
     }
 
-    .platform-info h3 {
-      font-size: 1.02rem;
-      font-weight: 600;
-      margin-bottom: 3px;
-    }
+    .platform-info h3 { font-size: 1.02rem; font-weight: 600; margin-bottom: 3px; }
+    .platform-info span { font-size: 0.83rem; color: var(--text-secondary); }
+    .platform-arrow { font-size: 1.2rem; color: var(--accent); font-weight: 600; }
 
-    .platform-info span {
-      font-size: 0.83rem;
-      color: var(--text-secondary);
-    }
-
-    .platform-arrow {
-      font-size: 1.2rem;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    /* Crypto Wallets */
     .crypto-header {
       display: flex;
       align-items: center;
@@ -677,22 +1090,10 @@
       margin-bottom: 12px;
     }
 
-    .crypto-header h3 {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
+    .crypto-header h3 { font-size: 1rem; font-weight: 600; }
+    .crypto-note { font-size: 0.8rem; color: var(--warn); }
 
-    .crypto-note {
-      font-size: 0.8rem;
-      color: var(--warn);
-    }
-
-    .wallet-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .wallet-list { display: flex; flex-direction: column; gap: 10px; }
 
     .wallet-row {
       display: flex;
@@ -705,10 +1106,7 @@
       border-radius: var(--radius-sm);
     }
 
-    .wallet-meta {
-      min-width: 0;
-      flex: 1;
-    }
+    .wallet-meta { min-width: 0; flex: 1; }
 
     .wallet-network {
       display: inline-flex;
@@ -767,7 +1165,7 @@
 
     /* Tally Embed */
     .tally-wrapper {
-      background: rgba(8, 11, 20, 0.45);
+      background: rgba(8, 11, 20, 0.56);
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-md);
       padding: 16px;
@@ -780,16 +1178,9 @@
       color: var(--text-muted);
     }
 
-    .tally-fallback a {
-      color: var(--accent);
-      text-decoration: none;
-    }
+    .tally-fallback a { color: var(--accent); text-decoration: none; }
+    .tally-fallback a:hover { text-decoration: underline; }
 
-    .tally-fallback a:hover {
-      text-decoration: underline;
-    }
-
-    /* Footer */
     footer {
       text-align: center;
       color: var(--text-muted);
@@ -797,28 +1188,21 @@
       padding-top: 8px;
     }
 
-    footer a {
-      color: var(--text-secondary);
-      text-decoration: none;
-    }
+    footer a { color: var(--text-secondary); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
 
-    footer a:hover {
-      color: var(--accent);
-    }
-
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 24px;
       right: 24px;
-      background: rgba(15, 23, 42, 0.95);
+      background: rgba(12, 18, 32, 0.96);
       border: 1px solid var(--success);
       color: var(--text-primary);
       padding: 12px 18px;
       border-radius: 12px;
       font-size: 0.88rem;
       font-weight: 500;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
       transform: translateY(20px);
       opacity: 0;
       pointer-events: none;
@@ -826,67 +1210,44 @@
       z-index: 100;
     }
 
-    .toast.show {
-      transform: translateY(0);
-      opacity: 1;
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; padding: 28px 22px; }
+      .steps-grid { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 860px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding: 28px 22px;
-      }
-      .features-grid {
-        grid-template-columns: 1fr;
-      }
-      .donate-platforms {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 720px) {
+      .features-grid,
+      .donate-platforms { grid-template-columns: 1fr; }
+      .nav-link { display: none; }
     }
 
     @media (max-width: 520px) {
-      .nav-link {
-        display: none;
-      }
-      .htc-tile {
-        width: 50px;
-        height: 70px;
-        font-size: 2.6rem;
-      }
-      .wallet-row {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .copy-btn {
-        width: 100%;
-        text-align: center;
-      }
-      .section-card {
-        padding: 22px 18px;
-      }
-      .tally-wrapper {
-        padding: 12px;
-      }
+      .htc-tile { width: 46px; height: 64px; font-size: 2.35rem; }
+      .wallet-row, .path-bar { flex-direction: column; align-items: stretch; }
+      .copy-btn { width: 100%; text-align: center; }
+      .section-card, .showcase-card { padding: 20px 16px; }
     }
   </style>
 </head>
 <body>
-  <div class="ambient-bg">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
+  <div class="ambient-bg"></div>
   <div class="grid-overlay"></div>
 
   <div class="container">
     <!-- Top Navigation -->
     <header class="topbar">
-      <div class="brand">
-        <span class="brand-dot"></span>
+      <a href="#" class="brand">
+        <span class="brand-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </span>
         <span>Lock Screen Video Player</span>
-      </div>
+      </a>
       <div class="nav-actions">
+        <a href="#preview" class="nav-link" data-i18n="navPreview">Preview</a>
         <a href="#features" class="nav-link" data-i18n="navFeatures">Features</a>
+        <a href="#install" class="nav-link" data-i18n="navInstall">Install</a>
         <a href="#donate" class="nav-link" data-i18n="navDonate">Donate</a>
         <a href="#feedback" class="nav-link" data-i18n="navFeedback">Feedback</a>
         <div class="lang-toggle" role="group" aria-label="Language switcher">
@@ -896,53 +1257,19 @@
       </div>
     </header>
 
-    <!-- Hero -->
+    <!-- Hero + Interactive Dual-Widget Live Stage -->
     <section class="glass-card hero">
-      <!-- Authentic HTC Sense Thick-Glass Flip Clock & Media Player (Left) -->
-      <div class="htc-clock-card" aria-label="HTC Sense Flip Clock Preview">
-        <div class="htc-top-row">
-          <div class="htc-date" id="hudDate">MONDAY • DEC 21</div>
-          <div class="htc-lang-pill" id="hudLangBadge">EN</div>
-        </div>
-
-        <div class="htc-digits-row" id="flipClock">
-          <div class="htc-tile"><span class="htc-hinge-l"></span><span id="h1">1</span><span class="htc-hinge-r"></span></div>
-          <div class="htc-tile"><span class="htc-hinge-l"></span><span id="h2">8</span><span class="htc-hinge-r"></span></div>
-          <div class="htc-colon">:</div>
-          <div class="htc-tile"><span class="htc-hinge-l"></span><span id="m1">4</span><span class="htc-hinge-r"></span></div>
-          <div class="htc-tile"><span class="htc-hinge-l"></span><span id="m2">3</span><span class="htc-hinge-r"></span></div>
-        </div>
-
-        <div class="htc-caption">LOCKSCREEN</div>
-
-        <div class="htc-media-pill">
-          <div class="htc-media-title">
-            <span>♪</span>
-            <span>03. Aerial Boom Festival 2023 • 03:01 / 07:50</span>
-          </div>
-          <div class="htc-media-controls">
-            <div class="htc-seek-track"><div class="htc-seek-fill"></div></div>
-            <div class="htc-btns-cluster">
-              <span>⏮</span>
-              <span>⏸</span>
-              <span>⏭</span>
-              <span>🔊</span>
-              <div class="htc-vol-track">
-                <div class="htc-vol-fill"></div>
-                <div class="htc-vol-thumb"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Description & CTAs (Right) -->
       <div>
-        <div class="badge" data-i18n="heroBadge">Windhawk Mod • Windows 11</div>
+        <div class="badge"><span class="badge-dot"></span><span data-i18n="heroBadge">Windhawk Mod • Windows 11</span></div>
         <h1 data-i18n="heroTitle">Full Video Player & HTC Sense HUD on Your Lock Screen</h1>
         <p class="hero-desc" data-i18n="heroDesc">
-          Play MP4, WebM, and MKV videos with audio and folder playlists right on the Windows 11 Lock Screen — complete with on-screen media controls, volumetric HTC Sense Flip Clock, and an animated 3D Weather & System Telemetry HUD.
+          Play MP4, WebM, and MKV videos with audio and folder playlists right on the Windows 11 Lock Screen — paired with a volumetric HTC Sense Flip Clock, interactive media controls, and a live 3D Weather & System Telemetry HUD.
         </p>
+        <div class="hero-pills">
+          <span class="hero-pill" data-i18n="pillFps">60 FPS HW Decode</span>
+          <span class="hero-pill" data-i18n="pillIdle">0% Desktop GPU Idle</span>
+          <span class="hero-pill" data-i18n="pillStandalone">Standalone C++ / WinRT</span>
+        </div>
         <div class="cta-row">
           <a href="https://github.com/C0dmax/lock-screen-video-player" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="ctaGithub">
             GitHub Repository ↗
@@ -952,43 +1279,184 @@
           </a>
         </div>
       </div>
+
+      <!-- Interactive Live Stage (Both Widgets) -->
+      <div class="live-stage" aria-label="Interactive Lock Screen Widgets Preview">
+        <div class="stage-label-bar">
+          <span class="stage-live-tag">● <span data-i18n="stageLive">Interactive Widget Preview</span></span>
+          <div class="weather-scene-btns" role="group" aria-label="Weather effect preview">
+            <button type="button" class="scene-btn active" data-scene="clear" data-i18n="sceneClear">Clear</button>
+            <button type="button" class="scene-btn" data-scene="night" data-i18n="sceneNight">Night</button>
+            <button type="button" class="scene-btn" data-scene="rain" data-i18n="sceneRain">Rain</button>
+            <button type="button" class="scene-btn" data-scene="snow" data-i18n="sceneSnow">Snow</button>
+          </div>
+        </div>
+
+        <!-- Left Widget: HTC Sense Flip Clock + Media Controls -->
+        <div class="htc-clock-card">
+          <div class="htc-top-row">
+            <div class="htc-date" id="hudDate">MONDAY • DEC 21</div>
+            <div class="htc-badges">
+              <span class="htc-caps-pill off" id="capsToggle" title="Click to toggle CAPS indicator">CAPS</span>
+              <span class="htc-lang-pill" id="hudLangBadge">EN</span>
+            </div>
+          </div>
+
+          <div class="htc-digits-row" id="flipClock">
+            <div class="htc-tile"><span class="htc-hinge-l"></span><span id="h1">1</span><span class="htc-hinge-r"></span></div>
+            <div class="htc-tile"><span class="htc-hinge-l"></span><span id="h2">8</span><span class="htc-hinge-r"></span></div>
+            <div class="htc-colon">:</div>
+            <div class="htc-tile"><span class="htc-hinge-l"></span><span id="m1">4</span><span class="htc-hinge-r"></span></div>
+            <div class="htc-tile"><span class="htc-hinge-l"></span><span id="m2">5</span><span class="htc-hinge-r"></span></div>
+          </div>
+
+          <div class="htc-media-pill">
+            <div class="htc-media-title">
+              <span class="htc-track-name" id="demoTrackName">♪ Astrix — Boom Festival 2023.mp4</span>
+              <span class="htc-track-time" id="demoTrackTime">01:12 / 03:00:00</span>
+            </div>
+            <div class="htc-media-controls">
+              <input type="range" class="htc-seek-range" id="demoSeek" min="0" max="100" value="38" aria-label="Seek demo track" />
+              <div class="htc-btns-cluster">
+                <button type="button" class="ctrl-btn" id="demoPrev" title="Previous" aria-label="Previous"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+                <button type="button" class="ctrl-btn" id="demoPlay" title="Play / Pause" aria-label="Play or Pause"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button>
+                <button type="button" class="ctrl-btn" id="demoNext" title="Next" aria-label="Next"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+                <button type="button" class="ctrl-btn" id="demoMute" title="Mute" aria-label="Mute"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
+                <input type="range" class="htc-vol-range" id="demoVol" min="0" max="100" value="70" aria-label="Volume demo" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Widget: 3D Weather & System Telemetry HUD -->
+        <div class="htc-weather-card" id="weatherCard">
+          <div class="weather-fx-layer" id="weatherFxLayer"></div>
+          <div class="weather-main">
+            <div class="weather-left">
+              <div class="weather-3d-badge" id="weatherIcon">☀️</div>
+              <div>
+                <div class="weather-loc" id="weatherCity">MEXICO • <span id="weatherCond">Clear</span></div>
+                <div class="weather-sub" id="weatherFeels">Feels like 15° • Wind 15 km/h</div>
+              </div>
+            </div>
+            <div class="weather-temp" id="weatherTemp">18°</div>
+          </div>
+          <div class="forecast-strip">
+            <div class="forecast-cell"><span>19:00</span>14°</div>
+            <div class="forecast-cell"><span>20:00</span>13°</div>
+            <div class="forecast-cell"><span>21:00</span>13°</div>
+            <div class="forecast-cell"><span>22:00</span>12°</div>
+          </div>
+          <div class="telemetry-row">
+            <span class="tele-pill"><span class="tele-dot" style="background:#38bdf8"></span>GPU 5% • 58°</span>
+            <span class="tele-pill"><span class="tele-dot" style="background:#818cf8"></span>RAM 9.4/32G</span>
+            <span class="tele-pill"><span class="tele-dot" style="background:#fbbf24"></span>⚡ 100%</span>
+            <span class="tele-pill"><span class="tele-dot" style="background:#34d399"></span>Net OK</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Live Lock Screen Screenshot Showcase (supports preview_1.webp / preview_1.png / preview_1.jpg) -->
-    <section class="glass-card showcase-card" id="showcaseSection">
-      <div class="showcase-frame">
+    <!-- Before / After Lock Screen Comparison -->
+    <section class="glass-card showcase-card" id="preview">
+      <div class="showcase-head">
+        <div>
+          <h2 data-i18n="compareTitle">Windows 11 Lock Screen: Before & After</h2>
+          <p data-i18n="compareSubtitle">Drag the slider to compare the stock Windows 11 lock screen with Lock Screen Video Player running live.</p>
+        </div>
+        <div class="weather-scene-btns" role="group" aria-label="Preview mode">
+          <button type="button" class="scene-btn active" data-preview="full" data-i18n="modeFull">Full HUD</button>
+          <button type="button" class="scene-btn" data-preview="minimal" data-i18n="modeMinimal">Minimal Player Bar</button>
+        </div>
+      </div>
+
+      <div class="compare-box" id="compareBox">
         <img
           src="preview_1.webp"
-          onerror="if(this.src.endsWith('.webp')){this.src='preview_1.png';}else if(this.src.endsWith('.png')){this.src='preview_1.jpg';}else{document.getElementById('showcaseSection').style.display='none';}"
+          id="compareAfterImg"
+          class="compare-after-img"
+          onerror="if(this.src.endsWith('.webp')){this.src='preview_1.png';}else if(this.src.endsWith('.png')){this.src='preview_1.jpg';}else{document.getElementById('preview').style.display='none';}"
           alt="Windows 11 Lock Screen running Lock Screen Video Player with HTC Sense Flip Clock and 3D Weather HUD" />
+
+        <div class="compare-before" id="compareBefore">
+          <div class="compare-before-inner">
+            <div class="win11-stock-date" id="stockDate">Monday, December 21</div>
+            <div class="win11-stock-time" id="stockTime">18:45</div>
+            <div class="win11-stock-note" data-i18n="stockNote">Stock Windows 11 Lock Screen — static wallpaper only</div>
+          </div>
+        </div>
+
+        <span class="compare-badge left" data-i18n="badgeBefore">Before</span>
+        <span class="compare-badge right" data-i18n="badgeAfter">With Mod</span>
+        <div class="compare-divider" id="compareDivider"></div>
+        <div class="compare-handle" id="compareHandle">⇆</div>
+        <input type="range" class="compare-range" id="compareSlider" min="0" max="100" value="38" aria-label="Compare before and after" />
       </div>
+
       <div class="showcase-caption">
         <span data-i18n="showcaseCaption">Real Windows 11 Lock Screen capture — full-screen video playback with HTC Flip Clock & 3D Weather HUD</span>
-        <span class="showcase-tag">Win + L</span>
+        <span class="showcase-tag">1920×1080 • 60 FPS</span>
       </div>
     </section>
 
     <!-- Features -->
     <section id="features" class="features-grid">
       <div class="glass-card feature-item">
-        <span class="feature-icon">🎬</span>
+        <div class="feature-icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+        </div>
         <h3 data-i18n="f1Title">Video Player with Audio & Playlists</h3>
-        <p data-i18n="f1Desc">Plays .mp4, .webm, and .mkv files with sound, volume & playback speed control (0.25x–4x), folder auto-playlist, and per-video position resume across locks and reboots.</p>
+        <p data-i18n="f1Desc">Plays .mp4, .webm, and .mkv files with audio inside LockApp.exe, auto-advances folder playlists, pauses cleanly on unlock (0% desktop GPU/CPU), and remembers playback position per video.</p>
       </div>
       <div class="glass-card feature-item">
-        <span class="feature-icon">🕰️</span>
+        <div class="feature-icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+        </div>
         <h3 data-i18n="f2Title">HTC Sense Flip Clock & Player Bar</h3>
-        <p data-i18n="f2Desc">Animated volumetric flip-digit tiles, date in 29 languages, keyboard layout & CAPS indicators, plus clickable seek bar, volume slider, and [⏮ ⏸ ⏭ 🔊] buttons.</p>
+        <p data-i18n="f2Desc">Volumetric flip-digit tiles, native locale date, keyboard layout & CAPS lock indicators, plus clickable seek bar, volume slider, and playback controls right on screen.</p>
       </div>
       <div class="glass-card feature-item">
-        <span class="feature-icon">🌦️</span>
+        <div class="feature-icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+        </div>
         <h3 data-i18n="f3Title">3D Weather & Live Glass Effects</h3>
-        <p data-i18n="f3Desc">3D HTC Sense weather icons, 4-hour forecast, rain alerts, adaptive day/night glass tint, and live weather animations (raindrops on glass, lightning, snow, wind, stars).</p>
+        <p data-i18n="f3Desc">3D HTC Sense weather icons, 4-hour forecast, rain alerts, adaptive day/night glass tint, and live weather animations on glass (raindrops, lightning, snow, wind, stars).</p>
       </div>
       <div class="glass-card feature-item">
-        <span class="feature-icon">📊</span>
+        <div class="feature-icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 15l3-3 3 2 4-5"/></svg>
+        </div>
         <h3 data-i18n="f4Title">PC Telemetry & Flexible Layout</h3>
         <p data-i18n="f4Desc">Live GPU load/temp, RAM usage, battery status, and network pills. Independently toggle Video, Clock, or Weather HUD, swap Left/Right corners, or move widgets to the Top.</p>
+      </div>
+    </section>
+
+    <!-- Quick Setup -->
+    <section id="install" class="glass-card section-card">
+      <div class="section-header">
+        <h2 data-i18n="installTitle">Quick Setup in 3 Steps</h2>
+        <p data-i18n="installSubtitle">Zero external scripts required — drop your videos into LockApp LocalState and lock your PC.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3 data-i18n="s1Title">Install via Windhawk</h3>
+          <p data-i18n="s1Desc">Add Lock Screen Video Player in Windhawk from the mod catalog or compile lock-screen-video-player.wh.cpp.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3 data-i18n="s2Title">Drop Videos in LocalState</h3>
+          <p data-i18n="s2Desc">Copy any .mp4, .webm, or .mkv files into the LockApp LocalState folder below for automatic playlist playback.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3 data-i18n="s3Title">Press Win + L</h3>
+          <p data-i18n="s3Desc">Lock your screen to see hardware-accelerated video, flip clock, and 3D weather HUD immediately.</p>
+        </div>
+      </div>
+      <div class="path-bar">
+        <span class="path-code">%LocalAppData%\Packages\Microsoft.LockApp_cw5n1h2txyewy\LocalState</span>
+        <button type="button" class="copy-btn" data-copy="%LocalAppData%\Packages\Microsoft.LockApp_cw5n1h2txyewy\LocalState" data-i18n="copyBtn">Copy</button>
       </div>
     </section>
 
@@ -1025,7 +1493,6 @@
       </div>
 
       <div class="wallet-list">
-        <!-- USDT TRC-20 -->
         <div class="wallet-row">
           <div class="wallet-meta">
             <div class="wallet-network">
@@ -1037,7 +1504,6 @@
           <button type="button" class="copy-btn" data-copy="TR96b2BqmPpU47YpWhePRtoXTuEivqsRfg" data-i18n="copyBtn">Copy</button>
         </div>
 
-        <!-- USDT BEP-20 / BNB -->
         <div class="wallet-row">
           <div class="wallet-meta">
             <div class="wallet-network">
@@ -1049,7 +1515,6 @@
           <button type="button" class="copy-btn" data-copy="0x566fF9C0a14806CF92B70e61683E5c6FB60fB692" data-i18n="copyBtn">Copy</button>
         </div>
 
-        <!-- TON / USDT TON -->
         <div class="wallet-row">
           <div class="wallet-meta">
             <div class="wallet-network">
@@ -1068,7 +1533,7 @@
       <div class="section-header">
         <h2 data-i18n="feedbackTitle">Feedback & Bug Reports</h2>
         <p data-i18n="feedbackSubtitle">
-          Found a bug on your Windows build or have a feature idea? Attach your lsvp_debug.log or send a note directly below.
+          Found a bug on your Windows build or have a feature idea? Attach LocalState\Logs\lsvp_debug.log or send a note directly below.
         </p>
       </div>
 
@@ -1098,29 +1563,54 @@
     </footer>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite">Address copied!</div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
 
   <script>
-    // Translations
     const i18n = {
       en: {
+        navPreview: 'Preview',
         navFeatures: 'Features',
+        navInstall: 'Install',
         navDonate: 'Donate',
         navFeedback: 'Feedback',
         heroBadge: 'Windhawk Mod • Windows 11',
         heroTitle: 'Full Video Player & HTC Sense HUD on Your Lock Screen',
-        heroDesc: 'Play MP4, WebM, and MKV videos with audio and folder playlists right on the Windows 11 Lock Screen — complete with on-screen media controls, volumetric HTC Sense Flip Clock, and an animated 3D Weather & System Telemetry HUD.',
+        heroDesc: 'Play MP4, WebM, and MKV videos with audio and folder playlists right on the Windows 11 Lock Screen — paired with a volumetric HTC Sense Flip Clock, interactive media controls, and a live 3D Weather & System Telemetry HUD.',
+        pillFps: '60 FPS HW Decode',
+        pillIdle: '0% Desktop GPU Idle',
+        pillStandalone: 'Standalone C++ / WinRT',
         ctaGithub: 'GitHub Repository ↗',
         ctaSupport: 'Support the Mod',
+        stageLive: 'Interactive Widget Preview',
+        sceneClear: 'Clear',
+        sceneNight: 'Night',
+        sceneRain: 'Rain',
+        sceneSnow: 'Snow',
+        compareTitle: 'Windows 11 Lock Screen: Before & After',
+        compareSubtitle: 'Drag the slider to compare the stock Windows 11 lock screen with Lock Screen Video Player running live.',
+        modeFull: 'Full HUD',
+        modeMinimal: 'Minimal Player Bar',
+        stockNote: 'Stock Windows 11 Lock Screen — static wallpaper only',
+        badgeBefore: 'Before',
+        badgeAfter: 'With Mod',
         showcaseCaption: 'Real Windows 11 Lock Screen capture — full-screen video playback with HTC Flip Clock & 3D Weather HUD',
+        showcaseCaptionMin: 'Minimal Player Bar mode — clean full-screen video with auto-hiding bottom capsule',
         f1Title: 'Video Player with Audio & Playlists',
-        f1Desc: 'Plays .mp4, .webm, and .mkv files with sound, volume & playback speed control (0.25x–4x), folder auto-playlist, and per-video position resume across locks and reboots.',
+        f1Desc: 'Plays .mp4, .webm, and .mkv files with audio inside LockApp.exe, auto-advances folder playlists, pauses cleanly on unlock (0% desktop GPU/CPU), and remembers playback position per video.',
         f2Title: 'HTC Sense Flip Clock & Player Bar',
-        f2Desc: 'Animated volumetric flip-digit tiles, date in 29 languages, keyboard layout & CAPS indicators, plus clickable seek bar, volume slider, and [⏮ ⏸ ⏭ 🔊] buttons.',
+        f2Desc: 'Volumetric flip-digit tiles, native locale date, keyboard layout & CAPS lock indicators, plus clickable seek bar, volume slider, and playback controls right on screen.',
         f3Title: '3D Weather & Live Glass Effects',
-        f3Desc: '3D HTC Sense weather icons, 4-hour forecast, rain alerts, adaptive day/night glass tint, and live weather animations (raindrops on glass, lightning, snow, wind, stars).',
+        f3Desc: '3D HTC Sense weather icons, 4-hour forecast, rain alerts, adaptive day/night glass tint, and live weather animations on glass (raindrops, lightning, snow, wind, stars).',
         f4Title: 'PC Telemetry & Flexible Layout',
         f4Desc: 'Live GPU load/temp, RAM usage, battery status, and network pills. Independently toggle Video, Clock, or Weather HUD, swap Left/Right corners, or move widgets to the Top.',
+        installTitle: 'Quick Setup in 3 Steps',
+        installSubtitle: 'Zero external scripts required — drop your videos into LockApp LocalState and lock your PC.',
+        s1Title: 'Install via Windhawk',
+        s1Desc: 'Add Lock Screen Video Player in Windhawk from the mod catalog or compile lock-screen-video-player.wh.cpp.',
+        s2Title: 'Drop Videos in LocalState',
+        s2Desc: 'Copy any .mp4, .webm, or .mkv files into the LockApp LocalState folder below for automatic playlist playback.',
+        s3Title: 'Press Win + L',
+        s3Desc: 'Lock your screen to see hardware-accelerated video, flip clock, and 3D weather HUD immediately.',
         donateTitle: 'Support Development',
         donateSubtitle: 'Lock Screen Video Player is free and open-source. If you enjoy having a real video player and HTC Sense widgets on your lock screen, you can support future updates below.',
         kofiDesc: 'International cards, PayPal & Apple/Google Pay',
@@ -1129,30 +1619,56 @@
         cryptoNote: '⚠ Please match the exact network before sending',
         copyBtn: 'Copy',
         copiedBtn: 'Copied',
-        toastMsg: 'Wallet address copied to clipboard',
+        toastMsg: 'Copied to clipboard',
         feedbackTitle: 'Feedback & Bug Reports',
-        feedbackSubtitle: 'Found a bug on your Windows build or have a feature idea? Attach your lsvp_debug.log or send a note directly below.',
+        feedbackSubtitle: 'Found a bug on your Windows build or have a feature idea? Attach LocalState\\Logs\\lsvp_debug.log or send a note directly below.',
         tallyFallbackText: 'Form blocked by browser extension?',
         tallyFallbackLink: 'Open in new tab ↗'
       },
       ru: {
+        navPreview: 'Превью',
         navFeatures: 'Возможности',
+        navInstall: 'Установка',
         navDonate: 'Поддержать',
         navFeedback: 'Обратная связь',
         heroBadge: 'Мод для Windhawk • Windows 11',
         heroTitle: 'Полноценный видеоплеер и виджеты HTC Sense на экране блокировки',
-        heroDesc: 'Запускайте любые видео MP4, WebM и MKV со звуком и плейлистами прямо на экране блокировки Windows 11 — с управлением воспроизведением, перекидными часами HTC Sense и анимированным 3D-виджетом погоды и телеметрии ПК.',
+        heroDesc: 'Запускайте видео MP4, WebM и MKV со звуком и плейлистами прямо на экране блокировки Windows 11 — с перекидными часами HTC Sense, управлением плеером и анимированным 3D-виджетом погоды и телеметрии ПК.',
+        pillFps: '60 FPS аппаратно',
+        pillIdle: '0% нагрузки после входа',
+        pillStandalone: 'Автономный C++ / WinRT',
         ctaGithub: 'Репозиторий GitHub ↗',
         ctaSupport: 'Поддержать проект',
+        stageLive: 'Интерактивное превью виджетов',
+        sceneClear: 'Ясно',
+        sceneNight: 'Ночь',
+        sceneRain: 'Дождь',
+        sceneSnow: 'Снег',
+        compareTitle: 'Экран блокировки Windows 11: До и После',
+        compareSubtitle: 'Потяните ползунок, чтобы сравнить стандартный экран блокировки Windows 11 с работающим модом.',
+        modeFull: 'Полный HUD',
+        modeMinimal: 'Нижняя полоска',
+        stockNote: 'Стандартный экран блокировки Windows 11 — только статичная картинка',
+        badgeBefore: 'До',
+        badgeAfter: 'С модом',
         showcaseCaption: 'Реальный скриншот экрана блокировки Windows 11 — видео на весь экран, перекидные часы HTC и 3D-погода',
+        showcaseCaptionMin: 'Режим Minimal Player Bar — чистое видео на весь экран и компактная нижняя панель',
         f1Title: 'Видеоплеер со звуком и плейлистами',
-        f1Desc: 'Воспроизводит .mp4, .webm и .mkv со звуком, регулировкой громкости и скорости (0.25x–4x), автопереключением файлов из папки и сохранением позиции для каждого видео.',
+        f1Desc: 'Воспроизводит .mp4, .webm и .mkv со звуком внутри LockApp.exe, автоматически листает видео из папки, ставит паузу при входе (0% нагрузки) и запоминает позицию для каждого ролика.',
         f2Title: 'Перекидные часы HTC Sense и пульт плеера',
-        f2Desc: 'Объёмные анимированные цифры, дата на 29 языках, индикаторы раскладки и CAPS, а также перемотка (seek bar), ползунок громкости и кнопки [⏮ ⏸ ⏭ 🔊] прямо на экране.',
+        f2Desc: 'Объёмные перекидные цифры, дата на системном языке, индикаторы раскладки и CAPS, а также перемотка (seek bar), ползунок громкости и кнопки управления прямо на экране.',
         f3Title: '3D-погода и живые эффекты на стекле',
-        f3Desc: 'Объёмные иконки погоды HTC Sense, прогноз на 4 часа, предупреждения о дожде, дневной/ночной оттенок стекла и анимации (капли дождя, молнии, снег, ветер, звёзды).',
-        f4Title: 'Телеметрия ПК и гибкая настройка',
+        f3Desc: 'Объёмные иконки погоды HTC Sense, прогноз на 4 часа, предупреждения о дожде, адаптивный оттенок стекла и живые анимации на стекле (капли дождя, молнии, снег, ветер, звёзды).',
+        f4Title: 'Телеметрия ПК и гибкая компоновка',
         f4Desc: 'Загрузка и температура GPU, память RAM, заряд батареи и статус сети. Можно отдельно включать видео, часы или погоду, менять углы местами или переносить виджеты вверх.',
+        installTitle: 'Быстрая установка за 3 шага',
+        installSubtitle: 'Никаких сторонних скриптов — просто положите видео в папку LocalState и заблокируйте ПК.',
+        s1Title: 'Установите через Windhawk',
+        s1Desc: 'Найдите Lock Screen Video Player в каталоге Windhawk или скомпилируйте lock-screen-video-player.wh.cpp.',
+        s2Title: 'Положите видео в LocalState',
+        s2Desc: 'Скопируйте файлы .mp4, .webm или .mkv в папку LocalState ниже — плейлист подхватится автоматически.',
+        s3Title: 'Нажмите Win + L',
+        s3Desc: 'Заблокируйте экран, чтобы сразу увидеть видео на весь экран, перекидные часы и 3D-виджет погоды.',
         donateTitle: 'Поддержать разработку',
         donateSubtitle: 'Lock Screen Video Player полностью бесплатен и открыт. Если вам нравится полноценный плеер и виджеты HTC Sense на экране блокировки — буду рад поддержке.',
         kofiDesc: 'Зарубежные карты, PayPal, Apple / Google Pay',
@@ -1161,9 +1677,9 @@
         cryptoNote: '⚠ Обязательно проверяйте сеть перед отправкой',
         copyBtn: 'Копировать',
         copiedBtn: 'Скопировано',
-        toastMsg: 'Адрес кошелька скопирован',
+        toastMsg: 'Скопировано в буфер обмена',
         feedbackTitle: 'Отзывы и баг-репорты',
-        feedbackSubtitle: 'Нашли баг на своей сборке Windows или есть идея для обновления? Прикрепите lsvp_debug.log или напишите через форму ниже.',
+        feedbackSubtitle: 'Нашли баг на своей сборке Windows или есть идея для обновления? Прикрепите LocalState\\Logs\\lsvp_debug.log или напишите через форму ниже.',
         tallyFallbackText: 'Форму блокирует расширение браузера?',
         tallyFallbackLink: 'Открыть в новой вкладке ↗'
       }
@@ -1178,9 +1694,7 @@
 
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
-        if (dict[key]) {
-          el.textContent = dict[key];
-        }
+        if (dict[key]) el.textContent = dict[key];
       });
 
       document.querySelectorAll('.lang-btn').forEach((btn) => {
@@ -1189,15 +1703,25 @@
 
       document.getElementById('hudLangBadge').textContent = lang.toUpperCase();
       updateClock();
+      setWeatherScene(activeScene);
     }
 
     document.querySelectorAll('.lang-btn').forEach((btn) => {
       btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
     });
 
-    // Live HTC Flip Clock & Date
-    function pad(n) {
-      return String(n).padStart(2, '0');
+    // Live HTC Flip Clock + Stock Clock Sync
+    function pad(n) { return String(n).padStart(2, '0'); }
+    let prevDigits = ['', '', '', ''];
+
+    function setTile(id, idx, val) {
+      const el = document.getElementById(id);
+      if (prevDigits[idx] && prevDigits[idx] !== val) {
+        el.parentElement.classList.add('flipping');
+        setTimeout(() => el.parentElement.classList.remove('flipping'), 220);
+      }
+      prevDigits[idx] = val;
+      el.textContent = val;
     }
 
     function updateClock() {
@@ -1205,24 +1729,189 @@
       const hh = pad(now.getHours());
       const mm = pad(now.getMinutes());
 
-      document.getElementById('h1').textContent = hh[0];
-      document.getElementById('h2').textContent = hh[1];
-      document.getElementById('m1').textContent = mm[0];
-      document.getElementById('m2').textContent = mm[1];
+      setTile('h1', 0, hh[0]);
+      setTile('h2', 1, hh[1]);
+      setTile('m1', 2, mm[0]);
+      setTile('m2', 3, mm[1]);
 
       const locale = currentLang === 'ru' ? 'ru-RU' : 'en-US';
       const weekday = now.toLocaleDateString(locale, { weekday: 'long' });
       const monthDay = now.toLocaleDateString(locale, { month: 'short', day: 'numeric' });
       document.getElementById('hudDate').textContent = `${weekday}  •  ${monthDay}`.toUpperCase();
+      document.getElementById('stockTime').textContent = `${hh}:${mm}`;
+      document.getElementById('stockDate').textContent = now.toLocaleDateString(locale, { weekday: 'long', month: 'long', day: 'numeric' });
     }
-
     updateClock();
     setInterval(updateClock, 1000);
 
-    // Copy Crypto Addresses + Toast
+    // Interactive CAPS badge toggle
+    const capsEl = document.getElementById('capsToggle');
+    capsEl.addEventListener('click', () => {
+      const isOn = capsEl.classList.contains('on');
+      capsEl.classList.toggle('on', !isOn);
+      capsEl.classList.toggle('off', isOn);
+    });
+
+    // Interactive Demo Media Bar
+    const demoTracks = [
+      { name: '♪ Astrix — Boom Festival 2023.mp4', dur: 180 },
+      { name: '♪ Talamasca — Universo Paralello.mp4', dur: 245 },
+      { name: '♪ Ozora Live Visuals 4K.mkv', dur: 310 }
+    ];
+    let trackIdx = 0;
+    let isPlaying = true;
+    let isMuted = false;
+    let seekPct = 38;
+
+    function fmtTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${pad(m)}:${pad(s)}`;
+    }
+
+    function renderMediaDemo() {
+      const tr = demoTracks[trackIdx];
+      document.getElementById('demoTrackName').textContent = tr.name;
+      const curSec = Math.round((seekPct / 100) * tr.dur);
+      document.getElementById('demoTrackTime').textContent = `${fmtTime(curSec)} / ${fmtTime(tr.dur)}`;
+      document.getElementById('demoSeek').value = seekPct;
+      document.getElementById('demoPlay').innerHTML = isPlaying
+        ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>'
+        : '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+      document.getElementById('demoMute').innerHTML = isMuted
+        ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
+        : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+    }
+
+    document.getElementById('demoPlay').addEventListener('click', () => { isPlaying = !isPlaying; renderMediaDemo(); });
+    document.getElementById('demoMute').addEventListener('click', () => { isMuted = !isMuted; renderMediaDemo(); });
+    document.getElementById('demoPrev').addEventListener('click', () => {
+      trackIdx = (trackIdx - 1 + demoTracks.length) % demoTracks.length;
+      seekPct = 12;
+      renderMediaDemo();
+    });
+    document.getElementById('demoNext').addEventListener('click', () => {
+      trackIdx = (trackIdx + 1) % demoTracks.length;
+      seekPct = 10;
+      renderMediaDemo();
+    });
+    document.getElementById('demoSeek').addEventListener('input', (e) => {
+      seekPct = Number(e.target.value);
+      renderMediaDemo();
+    });
+    setInterval(() => {
+      if (isPlaying) {
+        seekPct = (seekPct + 0.5) % 100;
+        renderMediaDemo();
+      }
+    }, 1000);
+    renderMediaDemo();
+
+    // Interactive 3D Weather Glass Effects Preview
+    let activeScene = 'clear';
+    const sceneConfigs = {
+      clear: { icon: '☀️', temp: '18°', en: ['Clear', 'Feels like 15° • Wind 15 km/h'], ru: ['Ясно', 'Ощущается 15° • Ветер 15 км/ч'] },
+      night: { icon: '🌙', temp: '11°', en: ['Clear Night', 'Feels like 9° • Calm 6 km/h'], ru: ['Ясная ночь', 'Ощущается 9° • Штиль 6 км/ч'] },
+      rain:  { icon: '🌧️', temp: '12°', en: ['Rain', 'Rain expected • Wind 21 km/h'], ru: ['Дождь', 'Ожидается дождь • Ветер 21 км/ч'] },
+      snow:  { icon: '❄️', temp: '-2°', en: ['Snowfall', 'Feels like -6° • Wind 11 km/h'], ru: ['Снег', 'Ощущается -6° • Ветер 11 км/ч'] }
+    };
+
+    function setWeatherScene(scene) {
+      activeScene = scene;
+      const card = document.getElementById('weatherCard');
+      const fx = document.getElementById('weatherFxLayer');
+      const cfg = sceneConfigs[scene];
+      const txt = cfg[currentLang];
+
+      card.classList.remove('scene-night', 'scene-rain', 'scene-snow');
+      if (scene !== 'clear') card.classList.add('scene-' + scene);
+
+      document.getElementById('weatherIcon').textContent = cfg.icon;
+      document.getElementById('weatherTemp').textContent = cfg.temp;
+      document.getElementById('weatherCond').textContent = txt[0];
+      document.getElementById('weatherFeels').textContent = txt[1];
+
+      document.querySelectorAll('.scene-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.scene === scene);
+      });
+
+      fx.innerHTML = '';
+      if (scene === 'night') {
+        for (let i = 0; i < 24; i++) {
+          const st = document.createElement('div');
+          st.className = 'night-star';
+          st.style.left = (Math.random() * 100) + '%';
+          st.style.top = (Math.random() * 85) + '%';
+          st.style.animationDelay = (-Math.random() * 2.4) + 's';
+          fx.appendChild(st);
+        }
+      } else if (scene === 'rain') {
+        for (let i = 0; i < 18; i++) {
+          const d = document.createElement('div');
+          d.className = 'rain-drop';
+          d.style.left = (Math.random() * 100) + '%';
+          d.style.animationDuration = (0.55 + Math.random() * 0.45) + 's';
+          d.style.animationDelay = (-Math.random() * 1.2) + 's';
+          fx.appendChild(d);
+        }
+      } else if (scene === 'snow') {
+        for (let i = 0; i < 16; i++) {
+          const s = document.createElement('div');
+          s.className = 'snow-flake';
+          s.style.left = (Math.random() * 100) + '%';
+          s.style.animationDuration = (2.1 + Math.random() * 1.6) + 's';
+          s.style.animationDelay = (-Math.random() * 2.5) + 's';
+          fx.appendChild(s);
+        }
+      }
+    }
+
+    document.querySelectorAll('.scene-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setWeatherScene(btn.dataset.scene));
+    });
+    setWeatherScene('clear');
+
+    // Before / After Comparison Slider
+    const compareSlider = document.getElementById('compareSlider');
+    const compareBefore = document.getElementById('compareBefore');
+    const compareDivider = document.getElementById('compareDivider');
+    const compareHandle = document.getElementById('compareHandle');
+
+    function updateCompare(val) {
+      const n = Number(val);
+      compareBefore.style.width = n + '%';
+      compareDivider.style.left = n + '%';
+      compareHandle.style.left = n + '%';
+      compareDivider.style.opacity = (n <= 0 || n >= 100) ? '0' : '1';
+      document.querySelector('.compare-badge.left').style.opacity = n < 10 ? '0' : '1';
+      document.querySelector('.compare-badge.right').style.opacity = n > 90 ? '0' : '1';
+    }
+    compareSlider.addEventListener('input', (e) => updateCompare(e.target.value));
+    updateCompare(compareSlider.value);
+
+    // Switch Before/After Preview Mode (Full HUD vs Minimal Player Bar)
+    let activePreviewMode = 'full';
+    function setPreviewMode(mode) {
+      activePreviewMode = mode;
+      const img = document.getElementById('compareAfterImg');
+      const cap = document.querySelector('[data-i18n="showcaseCaption"], [data-i18n="showcaseCaptionMin"]');
+      img.src = (mode === 'minimal') ? 'preview_2.webp' : 'preview_1.webp';
+      document.querySelectorAll('[data-preview]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.preview === mode);
+      });
+      if (cap) {
+        const key = (mode === 'minimal') ? 'showcaseCaptionMin' : 'showcaseCaption';
+        cap.setAttribute('data-i18n', key);
+        cap.textContent = i18n[currentLang][key];
+      }
+    }
+    document.querySelectorAll('[data-preview]').forEach((btn) => {
+      btn.addEventListener('click', () => setPreviewMode(btn.dataset.preview));
+    });
+
+    // Copy buttons + Toast
     const toast = document.getElementById('toast');
     let toastTimer;
-
     function showToast(text) {
       toast.textContent = text;
       toast.classList.add('show');
@@ -1232,23 +1921,21 @@
 
     document.querySelectorAll('.copy-btn').forEach((btn) => {
       btn.addEventListener('click', async () => {
-        const address = btn.dataset.copy;
+        const text = btn.dataset.copy;
         try {
-          await navigator.clipboard.writeText(address);
+          await navigator.clipboard.writeText(text);
         } catch {
           const ta = document.createElement('textarea');
-          ta.value = address;
+          ta.value = text;
           document.body.appendChild(ta);
           ta.select();
           document.execCommand('copy');
           document.body.removeChild(ta);
         }
-
         const dict = i18n[currentLang];
         btn.textContent = dict.copiedBtn;
         btn.classList.add('copied');
         showToast(dict.toastMsg);
-
         setTimeout(() => {
           btn.textContent = i18n[currentLang].copyBtn;
           btn.classList.remove('copied');
@@ -1256,7 +1943,7 @@
       });
     });
 
-    // Load Tally embeds cleanly
+    // Tally embed loader
     if (typeof Tally !== 'undefined') {
       Tally.loadEmbeds();
     } else {
