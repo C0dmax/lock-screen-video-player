@@ -137,6 +137,27 @@
       background: rgba(255, 255, 255, 0.07);
     }
 
+    .nav-link-donate {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #ffe4e6;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.36);
+    }
+
+    .nav-link-donate:hover {
+      color: #ffffff;
+      background: rgba(244, 63, 94, 0.25);
+      border-color: rgba(251, 113, 133, 0.58);
+      box-shadow: 0 0 18px rgba(244, 63, 94, 0.28);
+    }
+
+    .heart-icon {
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 6px rgba(244, 63, 94, 0.55));
+    }
+
     .lang-toggle {
       display: inline-flex;
       background: rgba(0, 0, 0, 0.42);
@@ -288,6 +309,18 @@
     }
 
     .btn-secondary:hover { background: rgba(255, 255, 255, 0.12); }
+
+    .btn-donate {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.18), rgba(255, 255, 255, 0.06));
+      border-color: rgba(244, 63, 94, 0.44);
+      color: #fff1f2;
+    }
+
+    .btn-donate:hover {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.28), rgba(255, 255, 255, 0.1));
+      border-color: rgba(251, 113, 133, 0.68);
+      box-shadow: 0 10px 26px rgba(244, 63, 94, 0.26);
+    }
 
     /* Interactive Dual-Widget Live Stage */
     .live-stage {
@@ -1253,7 +1286,7 @@
         <a href="#preview" class="nav-link" data-i18n="navPreview">Preview</a>
         <a href="#features" class="nav-link" data-i18n="navFeatures">Features</a>
         <a href="#install" class="nav-link" data-i18n="navInstall">Install</a>
-        <a href="#donate" class="nav-link" data-i18n="navDonate">Donate</a>
+        <a href="#donate" class="nav-link nav-link-donate"><svg class="heart-icon" width="14" height="14" viewBox="0 0 24 24" fill="#f43f5e" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span data-i18n="navDonate">Donate</span></a>
         <a href="#feedback" class="nav-link" data-i18n="navFeedback">Feedback</a>
         <div class="lang-toggle" role="group" aria-label="Language switcher">
           <button type="button" class="lang-btn active" data-lang="en">EN</button>
@@ -1279,8 +1312,9 @@
           <a href="https://github.com/C0dmax/lock-screen-video-player" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="ctaGithub">
             GitHub Repository ↗
           </a>
-          <a href="#donate" class="btn btn-secondary" data-i18n="ctaSupport">
-            Support the Mod
+          <a href="#donate" class="btn btn-secondary btn-donate">
+            <svg class="heart-icon" width="16" height="16" viewBox="0 0 24 24" fill="#f43f5e" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <span data-i18n="ctaSupport">Support the Mod</span>
           </a>
         </div>
       </div>
